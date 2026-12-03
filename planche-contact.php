@@ -27,6 +27,7 @@ define( 'PLCO_URL', plugin_dir_url( __FILE__ ) );
 require_once PLCO_DIR . 'includes/post-type.php';
 require_once PLCO_DIR . 'includes/settings.php';
 require_once PLCO_DIR . 'includes/display.php';
+require_once PLCO_DIR . 'includes/slideshow.php';
 require_once PLCO_DIR . 'includes/film-fetch.php';
 
 if ( is_admin() ) {

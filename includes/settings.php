@@ -36,6 +36,20 @@ function plco_grid_align_choices() {
 }
 
 /**
+ * Choices for the slideshow frame ratio (value: CSS aspect-ratio).
+ *
+ * @return array<string, string>
+ */
+function plco_slideshow_ratio_choices() {
+	return array(
+		'3/2'  => __( '3:2 (photo)', 'planche-contact' ),
+		'4/3'  => '4:3',
+		'16/9' => '16:9',
+		'1/1'  => __( 'Square', 'planche-contact' ),
+	);
+}
+
+/**
  * Category slugs whose members get automatic photos by default: every
  * category except "partenaire" (partners keep their logo).
  *
@@ -70,6 +84,10 @@ function plco_sanitize_settings( $input ) {
 		'film_height'      => 80,
 		'film_length'      => 440,
 		'film_mobile'      => 'front',
+		'slideshow_width'    => 300,
+		'slideshow_ratio'    => '3/2',
+		'slideshow_duration' => 5,
+		'slideshow_names'    => true,
 		'auto_fetch'       => false,
 		'fetch_categories' => null,
 	);
@@ -87,6 +105,10 @@ function plco_sanitize_settings( $input ) {
 		'film_height'      => max( 60, min( 120, absint( $input['film_height'] ) ) ),
 		'film_length'      => max( 200, min( 800, absint( $input['film_length'] ) ) ),
 		'film_mobile'      => array_key_exists( (string) $input['film_mobile'], plco_film_mobile_choices() ) ? (string) $input['film_mobile'] : 'front',
+		'slideshow_width'    => max( 160, min( 800, absint( $input['slideshow_width'] ) ) ),
+		'slideshow_ratio'    => array_key_exists( (string) $input['slideshow_ratio'], plco_slideshow_ratio_choices() ) ? (string) $input['slideshow_ratio'] : '3/2',
+		'slideshow_duration' => max( 2, min( 15, absint( $input['slideshow_duration'] ) ) ),
+		'slideshow_names'    => ! empty( $input['slideshow_names'] ),
 		'auto_fetch'       => ! empty( $input['auto_fetch'] ),
 		'fetch_categories' => $categories,
 	);
@@ -291,6 +313,26 @@ function plco_render_settings_page() {
 				plco_settings_number_row( 'film_length', __( 'Maximum length', 'planche-contact' ), $s['film_length'], 200, 800, __( 'From 200 to 800px. The film gets shorter when there is not enough room.', 'planche-contact' ) );
 				plco_settings_select_row( 'film_mobile', __( 'On phones', 'planche-contact' ), $s['film_mobile'], plco_film_mobile_choices(), __( 'Screens narrower than 900px.', 'planche-contact' ) );
 				?>
+			</table>
+
+			<h2><?php esc_html_e( 'Slideshow display', 'planche-contact' ); ?></h2>
+			<p><?php esc_html_e( 'One member at a time, fading to the next, with previous, pause and next buttons. Made for a column or a sidebar. Use it with [planche_contact affichage="diaporama"]. Each member shows its film photo, otherwise its logo, otherwise an automatic photo, otherwise its name.', 'planche-contact' ); ?></p>
+			<table class="form-table" role="presentation">
+				<?php
+				plco_settings_number_row( 'slideshow_width', __( 'Maximum width', 'planche-contact' ), $s['slideshow_width'], 160, 800, __( 'From 160 to 800px. The slideshow gets narrower in a narrow column.', 'planche-contact' ) );
+				plco_settings_select_row( 'slideshow_ratio', __( 'Format', 'planche-contact' ), $s['slideshow_ratio'], plco_slideshow_ratio_choices() );
+				plco_settings_number_row( 'slideshow_duration', __( 'Duration of a slide', 'planche-contact' ), $s['slideshow_duration'], 2, 15, __( 'From 2 to 15 seconds. The slideshow pauses on hover and does not play by itself for visitors who prefer reduced motion.', 'planche-contact' ), __( 's', 'planche-contact' ) );
+				?>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Names', 'planche-contact' ); ?></th>
+					<td>
+						<input type="hidden" name="plco_settings[slideshow_names]" value="0">
+						<label for="plco_slideshow_names">
+							<input id="plco_slideshow_names" name="plco_settings[slideshow_names]" type="checkbox" value="1" <?php checked( $s['slideshow_names'] ); ?>>
+							<?php esc_html_e( 'Show the member name under each slide', 'planche-contact' ); ?>
+						</label>
+					</td>
+				</tr>
 			</table>
 
 			<?php

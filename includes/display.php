@@ -18,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function plco_register_assets() {
 	wp_register_style( 'planche-contact', PLCO_URL . 'assets/css/planche-contact.css', array(), PLCO_VERSION );
 	wp_register_style( 'planche-contact-film', PLCO_URL . 'assets/css/film.css', array(), PLCO_VERSION );
+	wp_register_style( 'planche-contact-slideshow', PLCO_URL . 'assets/css/slideshow.css', array(), PLCO_VERSION );
+	wp_register_script( 'planche-contact-slideshow', PLCO_URL . 'assets/js/slideshow.js', array(), PLCO_VERSION, true );
 }
 add_action( 'init', 'plco_register_assets' );
 
@@ -71,8 +73,9 @@ function plco_display_modes() {
 	return apply_filters(
 		'plco_display_modes',
 		array(
-			'grid' => 'plco_render_grid',
-			'film' => 'plco_render_film',
+			'grid'      => 'plco_render_grid',
+			'film'      => 'plco_render_film',
+			'slideshow' => 'plco_render_slideshow',
 		)
 	);
 }
@@ -87,6 +90,7 @@ function plco_normalize_mode( $mode ) {
 	$aliases = array(
 		'grille'    => 'grid',
 		'pellicule' => 'film',
+		'diaporama' => 'slideshow',
 	);
 	$mode    = sanitize_key( $mode );
 	$mode    = isset( $aliases[ $mode ] ) ? $aliases[ $mode ] : $mode;
@@ -352,7 +356,8 @@ function plco_shortcode_att( $atts, $fr, $en ) {
  * [planche_contact] shortcode.
  *
  * Usage: [planche_contact categorie="adherent" affichage="pellicule" titre="Our members"]
- * English aliases: category, display (grid, film), title.
+ * Displays: grille (grid), pellicule (film), diaporama (slideshow).
+ * English aliases: category, display, title.
  * Several categories: categorie="partenaire,bienfaiteur".
  *
  * @param array|string $atts Shortcode attributes.
