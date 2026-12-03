@@ -12,7 +12,8 @@ WordPress plugin "Planche Contact – Member & Partner Showcase". Public repo, G
 | Taxonomy | `plco_category` (default term slugs: `adherent`, `bienfaiteur`, `partenaire`) |
 | Meta: website | `_plco_url` |
 | Meta: hidden flag | `_plco_hidden` (`1` = hidden; absent = visible) |
-| Shortcode | `[planche_contact_logos categorie="…" titre="…"]` (aliases `category`, `title`) |
+| Shortcode | `[planche_contact categorie="…" affichage="grille|pellicule" titre="…"]` (aliases `category`, `display` = `grid|film`, `title`) |
+| Legacy shortcode (keep) | `[planche_contact_logos …]` = `[planche_contact affichage="grille" …]` |
 
 Logo = featured image, order = `menu_order`, name = post title.
 
@@ -57,7 +58,7 @@ unzip -l dist/planche-contact-X.Y.Z.zip   # must not contain CLAUDE.md, .git*, d
 - `planche-contact.php` — header, constants, includes, activation hook.
 - `includes/post-type.php` — post type, taxonomy, meta registration, default terms.
 - `includes/admin.php` — meta box, save handler, list columns, ordering, post states.
-- `includes/shortcode.php` — `[planche_contact_logos]` rendering.
+- `includes/display.php` — `[planche_contact]` shortcode, display modes registry (`plco_display_modes` filter), grid renderer.
 - `assets/css/planche-contact.css` — front-end grid styles (enqueued only when the shortcode renders).
 - `languages/` — POT + bundled translations.
 - `bin/` — dev scripts (excluded from the zip).
