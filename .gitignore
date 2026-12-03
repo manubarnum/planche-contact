@@ -1,0 +1,13 @@
+# Build output
+/dist/
+
+# Editors / OS
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Translation backups
+*.po~
