@@ -145,6 +145,7 @@ function plco_save_member( $post_id ) {
 	$film_id = isset( $_POST['plco_film_image'] ) ? absint( $_POST['plco_film_image'] ) : 0;
 	if ( $film_id && wp_attachment_is_image( $film_id ) ) {
 		update_post_meta( $post_id, '_plco_film_image', $film_id );
+		plco_ensure_film_size( $film_id );
 	} else {
 		delete_post_meta( $post_id, '_plco_film_image' );
 	}

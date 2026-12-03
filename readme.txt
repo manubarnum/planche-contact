@@ -59,7 +59,7 @@ The film uses `plco-film`, `plco-film__track`, `plco-film__frame` and `plco-film
 
 **For developers**
 
-* `plco_get_member_film_image_url( $post_id, $size )` returns the film photo URL of a member.
+* `plco_get_member_film_image_url( $post_id, $size )` returns the film photo URL of a member (default size `plco-film`, 480×320 cropped).
 * The `plco_display_modes` filter registers new display modes (mode => render callback).
 * The `plco_member_film_image_url` filter changes the film photo of a member.
 

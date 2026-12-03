@@ -162,6 +162,50 @@ function plco_render_grid( $members, $args ) {
 }
 
 /**
+ * Image size of film photos: 480×320, cropped to 3:2 (a frame at 2× density,
+ * and small slideshows).
+ */
+function plco_register_image_size() {
+	add_image_size( 'plco-film', 480, 320, true );
+}
+add_action( 'init', 'plco_register_image_size' );
+
+/**
+ * Creates the plco-film size of a photo chosen before the size existed.
+ *
+ * @param int $attachment_id Attachment ID.
+ */
+function plco_ensure_film_size( $attachment_id ) {
+	$meta = wp_get_attachment_metadata( $attachment_id );
+	if ( ! is_array( $meta ) || ! empty( $meta['sizes']['plco-film'] ) ) {
+		return;
+	}
+	$file = get_attached_file( $attachment_id );
+	if ( ! $file || ! file_exists( $file ) ) {
+		return;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$resized = image_make_intermediate_size( $file, 480, 320, true );
+	if ( $resized ) {
+		$meta['sizes']['plco-film'] = $resized;
+		wp_update_attachment_metadata( $attachment_id, $meta );
+	}
+}
+
+/**
+ * Size to use for a film photo from the media library: the requested size
+ * when it exists for this image, otherwise "medium" (never the full image).
+ *
+ * @param int    $attachment_id Attachment ID.
+ * @param string $size          Requested size.
+ * @return string
+ */
+function plco_film_image_size( $attachment_id, $size ) {
+	$meta = wp_get_attachment_metadata( $attachment_id );
+	return ( is_array( $meta ) && ! empty( $meta['sizes'][ $size ] ) ) ? $size : 'medium';
+}
+
+/**
  * URL of a member's film photo, or an empty string.
  *
  * Public API (also meant for other plugins and apps): the photo chosen in the
@@ -172,11 +216,11 @@ function plco_render_grid( $members, $args ) {
  * @param string $size    Image size for a media library photo.
  * @return string
  */
-function plco_get_member_film_image_url( $post_id, $size = 'medium' ) {
+function plco_get_member_film_image_url( $post_id, $size = 'plco-film' ) {
 	$url     = '';
 	$film_id = (int) get_post_meta( $post_id, '_plco_film_image', true );
 	if ( $film_id ) {
-		$url = (string) wp_get_attachment_image_url( $film_id, $size );
+		$url = (string) wp_get_attachment_image_url( $film_id, plco_film_image_size( $film_id, $size ) );
 	}
 
 	/**
@@ -203,10 +247,15 @@ function plco_render_film( $members, $args ) {
 		if ( '' === $img ) {
 			continue;
 		}
+		// Media library photo: several sizes, the browser picks the smallest fit.
+		$film_id = (int) get_post_meta( $member->ID, '_plco_film_image', true );
+		$srcset  = $film_id ? (string) wp_get_attachment_image_srcset( $film_id, plco_film_image_size( $film_id, 'plco-film' ) ) : '';
+
 		$items[] = array(
-			'url'  => (string) get_post_meta( $member->ID, '_plco_url', true ),
-			'img'  => $img,
-			'name' => wp_strip_all_tags( get_the_title( $member ) ),
+			'url'    => (string) get_post_meta( $member->ID, '_plco_url', true ),
+			'img'    => $img,
+			'srcset' => $srcset,
+			'name'   => wp_strip_all_tags( get_the_title( $member ) ),
 		);
 	}
 
@@ -228,11 +277,12 @@ function plco_render_film( $members, $args ) {
 	foreach ( array( false, true ) as $clone ) {
 		foreach ( $items as $item ) {
 			$inner = sprintf(
-				'<img src="%1$s" alt="" width="%2$d" height="%3$d" loading="lazy" decoding="async"><span class="plco-film__name">%4$s</span>',
+				'<img src="%1$s"%5$s alt="" width="%2$d" height="%3$d" loading="lazy" decoding="async"><span class="plco-film__name">%4$s</span>',
 				esc_url( $item['img'] ),
 				$frame['w'],
 				$frame['h'],
-				esc_html( $item['name'] )
+				esc_html( $item['name'] ),
+				'' !== $item['srcset'] ? sprintf( ' srcset="%1$s" sizes="%2$dpx"', esc_attr( $item['srcset'] ), $frame['w'] ) : ''
 			);
 
 			if ( '' !== $item['url'] ) {
