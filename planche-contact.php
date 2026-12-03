@@ -25,9 +25,9 @@ define( 'PLCO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLCO_URL', plugin_dir_url( __FILE__ ) );
 
 require_once PLCO_DIR . 'includes/post-type.php';
-require_once PLCO_DIR . 'includes/display.php';
-
 require_once PLCO_DIR . 'includes/settings.php';
+require_once PLCO_DIR . 'includes/display.php';
+require_once PLCO_DIR . 'includes/film-fetch.php';
 
 if ( is_admin() ) {
 	require_once PLCO_DIR . 'includes/admin.php';
@@ -50,3 +50,11 @@ function plco_activate() {
 	plco_create_default_terms();
 }
 register_activation_hook( __FILE__, 'plco_activate' );
+
+/**
+ * Deactivation: removes the scheduled events. Data is kept.
+ */
+function plco_deactivate() {
+	plco_fetch_unschedule();
+}
+register_deactivation_hook( __FILE__, 'plco_deactivate' );
