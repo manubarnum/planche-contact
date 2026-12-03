@@ -155,7 +155,23 @@ function plco_render_grid( $members, $args ) {
 	$heading = '' !== $title ? '<h2 class="plco-logos__title">' . esc_html( $title ) . '</h2>' : '';
 	$label   = '' !== $title ? $title : __( 'Logos', 'planche-contact' );
 
-	return '<section class="plco-logos" aria-label="' . esc_attr( $label ) . '">'
+	$s       = plco_get_settings();
+	$justify = array(
+		'center' => 'center',
+		'left'   => 'flex-start',
+		'right'  => 'flex-end',
+	);
+	$style   = sprintf(
+		'--plco-logo-max-height:%1$dpx;--plco-logo-max-width:%2$dpx;--plco-gap-column:%3$dpx;--plco-gap-row:%4$dpx;--plco-grid-justify:%5$s;--plco-grid-text-align:%6$s',
+		$s['grid_logo_height'],
+		$s['grid_logo_width'],
+		$s['grid_gap'],
+		(int) round( $s['grid_gap'] * 0.6 ),
+		$justify[ $s['grid_align'] ],
+		$s['grid_align']
+	);
+
+	return '<section class="plco-logos" aria-label="' . esc_attr( $label ) . '" style="' . esc_attr( $style ) . '">'
 		. $heading
 		. '<ul class="plco-logos__list">' . $items . '</ul>'
 		. '</section>';
