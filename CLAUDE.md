@@ -14,10 +14,11 @@ WordPress plugin "Planche Contact – Member & Partner Showcase". Public repo, G
 | Meta: hidden flag | `_plco_hidden` (`1` = hidden; absent = visible) |
 | Meta: film photo | `_plco_film_image` (attachment ID) |
 | Meta: automatic photo state | `_plco_film_auto` (array: file, source, origin, site, fetched_at / error) |
-| Option | `plco_settings` (film_height, film_length, film_mobile, auto_fetch) |
+| Option | `plco_settings` (grid_logo_height, grid_logo_width, grid_gap, grid_align, film_height, film_length, film_mobile, slideshow_width, slideshow_ratio, slideshow_duration, slideshow_names, auto_fetch, fetch_categories) |
+| Image size | `plco-film` (480×320 cropped) |
 | Cron hooks | `plco_film_refresh` (weekly), `plco_film_refresh_one` |
 | Public API | `plco_get_member_film_image_url()`, filters `plco_display_modes`, `plco_member_film_image_url` |
-| Shortcode | `[planche_contact categorie="…" affichage="grille\|pellicule" titre="…"]` (aliases `category`, `display` = `grid\|film`, `title`) |
+| Shortcode | `[planche_contact categorie="…" affichage="grille\|pellicule\|diaporama" titre="…"]` (aliases `category`, `display` = `grid\|film\|slideshow`, `title`) |
 | Legacy shortcode (keep) | `[planche_contact_logos …]` = `[planche_contact affichage="grille" …]` |
 
 Logo = featured image, order = `menu_order`, name = post title.
@@ -65,8 +66,9 @@ unzip -l dist/planche-contact-X.Y.Z.zip   # must not contain CLAUDE.md, .git*, d
 - `includes/admin.php` — meta box, save handler, list columns, ordering, post states.
 - `includes/settings.php` — settings page (Settings API), `plco_get_settings()`, film frame geometry.
 - `includes/display.php` — `[planche_contact]` shortcode, display modes registry (`plco_display_modes` filter), grid and film renderers, `plco_get_member_film_image_url()`.
-- `includes/film-fetch.php` — opt-in automatic film photos (Piwigo / og:image), cron, refresh button.
-- `assets/css/planche-contact.css`, `assets/css/film.css` — front-end styles, registered on `init` and enqueued only when a display renders (block themes render template parts before `wp_head`).
+- `includes/slideshow.php` — slideshow renderer (film photo → logo → automatic photo → name).
+- `includes/film-fetch.php` — opt-in automatic film photos (Piwigo / Lychee / og:image / Coppermine), limited to chosen categories (partners excluded by default), used by the film only; cron, refresh button.
+- `assets/css/planche-contact.css`, `assets/css/film.css`, `assets/css/slideshow.css`, `assets/js/slideshow.js` — front-end styles, registered on `init` and enqueued only when a display renders (block themes render template parts before `wp_head`).
 - `assets/js/admin-media.js` — film photo picker (admin only).
 - `languages/` — POT + bundled translations.
 - `bin/` — dev scripts (excluded from the zip).
