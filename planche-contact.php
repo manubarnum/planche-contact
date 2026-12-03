@@ -25,6 +25,7 @@ define( 'PLCO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLCO_URL', plugin_dir_url( __FILE__ ) );
 
 require_once PLCO_DIR . 'includes/post-type.php';
+require_once PLCO_DIR . 'includes/shortcode.php';
 
 if ( is_admin() ) {
 	require_once PLCO_DIR . 'includes/admin.php';
