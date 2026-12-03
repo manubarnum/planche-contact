@@ -2,7 +2,8 @@
 /**
  * Automatic film photos (opt-in setting "Automatic photos").
  *
- * For members with a website and no chosen film photo, a photo is looked up,
+ * For members of the categories chosen in the settings (by default all but
+ * "partenaire") with a website and no chosen film photo, a photo is looked up,
  * in this order:
  *  1. a random photo from the Piwigo gallery API (ws.php) of the website;
  *  2. the cover of a random public album of a Lychee gallery (api/v2);
@@ -14,7 +15,8 @@
  * The photo is downloaded by this server, cropped to 240×160 and stored in
  * uploads/planche-contact/: visitors never connect to member websites.
  * Refreshed weekly by WP-Cron, when a member is saved, and on demand from the
- * settings page. Nothing runs while the setting is off.
+ * settings page. Nothing runs while the setting is off. Automatic photos are
+ * only used by the film display.
  *
  * @package PlancheContact
  */
@@ -30,6 +32,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function plco_fetch_enabled() {
 	return plco_get_settings()['auto_fetch'];
+}
+
+/**
+ * Whether a member may get an automatic photo: it belongs to at least one of
+ * the categories checked in the settings (partners keep their logo).
+ *
+ * @param int $post_id Member ID.
+ * @return bool
+ */
+function plco_fetch_member_eligible( $post_id ) {
+	$categories = plco_get_settings()['fetch_categories'];
+	return $categories && has_term( $categories, 'plco_category', $post_id );
 }
 
 /**
@@ -385,6 +399,10 @@ function plco_fetch_refresh_member( $post_id ) {
 	if ( get_post_meta( $post_id, '_plco_film_image', true ) ) {
 		return 'manual';
 	}
+	if ( ! plco_fetch_member_eligible( $post_id ) ) {
+		plco_fetch_forget( $post_id );
+		return 'skipped';
+	}
 
 	$site = (string) get_post_meta( $post_id, '_plco_url', true );
 	if ( '' === $site ) {
@@ -442,12 +460,14 @@ function plco_fetch_refresh_member( $post_id ) {
 }
 
 /**
- * Refreshes every visible member with a website and no chosen photo.
+ * Refreshes every visible member of the chosen categories with a website and
+ * no chosen photo.
  *
  * @return array<string, int> Status => number of members.
  */
 function plco_fetch_refresh_all() {
-	if ( ! plco_fetch_enabled() ) {
+	$categories = plco_get_settings()['fetch_categories'];
+	if ( ! plco_fetch_enabled() || ! $categories ) {
 		return array();
 	}
 	if ( function_exists( 'set_time_limit' ) ) {
@@ -461,6 +481,13 @@ function plco_fetch_refresh_all() {
 			'posts_per_page' => -1,
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+				array(
+					'taxonomy' => 'plco_category',
+					'field'    => 'slug',
+					'terms'    => $categories,
+				),
+			),
 			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 				'relation' => 'AND',
 				array(
@@ -498,6 +525,23 @@ function plco_fetch_refresh_all() {
 	// Website still without any photo after a failure: isolated, spaced retry.
 	foreach ( $retry as $i => $id ) {
 		wp_schedule_single_event( time() + ( $i + 1 ) * 10 * MINUTE_IN_SECONDS, 'plco_film_refresh_one', array( $id ) );
+	}
+
+	// Members no longer concerned (category, hidden, chosen photo…): their
+	// automatic photo is deleted.
+	$stale = get_posts(
+		array(
+			'post_type'      => 'plco_member',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'post__not_in'   => $ids ? $ids : array( 0 ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
+			'meta_key'       => '_plco_film_auto', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		)
+	);
+	foreach ( $stale as $id ) {
+		plco_fetch_forget( $id );
 	}
 
 	return $count;
@@ -555,7 +599,7 @@ function plco_fetch_on_save( $post_id, $post ) {
 
 	$site  = (string) get_post_meta( $post_id, '_plco_url', true );
 	$entry = plco_fetch_entry( $post_id );
-	if ( '' === $site ) {
+	if ( '' === $site || ! plco_fetch_member_eligible( $post_id ) ) {
 		plco_fetch_forget( $post_id );
 		return;
 	}
@@ -585,7 +629,7 @@ add_action( 'before_delete_post', 'plco_fetch_on_delete' );
  * @return string
  */
 function plco_fetch_image_url( $url, $post_id ) {
-	if ( '' !== $url || ! plco_fetch_enabled() ) {
+	if ( '' !== $url || ! plco_fetch_enabled() || ! plco_fetch_member_eligible( $post_id ) ) {
 		return $url;
 	}
 	$entry = plco_fetch_entry( $post_id );
@@ -609,7 +653,7 @@ add_filter( 'plco_member_film_image_url', 'plco_fetch_image_url', 10, 2 );
  * @param WP_Post $post Member.
  */
 function plco_fetch_meta_box_status( $post ) {
-	if ( ! plco_fetch_enabled() || get_post_meta( $post->ID, '_plco_film_image', true ) ) {
+	if ( ! plco_fetch_enabled() || get_post_meta( $post->ID, '_plco_film_image', true ) || ! plco_fetch_member_eligible( $post->ID ) ) {
 		return;
 	}
 
