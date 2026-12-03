@@ -6,7 +6,9 @@
  * in this order:
  *  1. a random photo from the Piwigo gallery API (ws.php) of the website;
  *  2. the og:image of the home page (generic images excluded);
- *  3. the first jpg/webp/png <img> of the home page.
+ *  3. the first jpg/webp/png <img> of the home page (Coppermine thumbnails
+ *     replaced by their larger versions; a bare JavaScript or meta refresh
+ *     redirection is followed once).
  *
  * The photo is downloaded by this server, cropped to 240×160 and stored in
  * uploads/planche-contact/: visitors never connect to member websites.
@@ -115,13 +117,33 @@ function plco_fetch_from_piwigo( $site ) {
 /**
  * og:image, otherwise the first usable <img> of the home page.
  *
- * @param string $site Website URL.
- * @return string|null
+ * A home page without images that only redirects in JavaScript or with a
+ * meta refresh is followed once. For a Coppermine thumbnail (thumb_*), the
+ * intermediate (normal_*) and original pictures are tried first.
+ *
+ * @param string $site  Website URL.
+ * @param int    $depth Redirections already followed.
+ * @return string[] Image URLs to try, best first (empty when none).
  */
-function plco_fetch_from_html( $site ) {
-	$html = plco_fetch_get( $site );
-	if ( is_wp_error( $html ) ) {
-		return null;
+function plco_fetch_from_html( $site, $depth = 0 ) {
+	$r = wp_safe_remote_get(
+		$site,
+		array(
+			'timeout'             => 10,
+			'redirection'         => 3,
+			'user-agent'          => plco_fetch_user_agent(),
+			'limit_response_size' => 2 * MB_IN_BYTES,
+		)
+	);
+	if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
+		return array();
+	}
+	$html = wp_remote_retrieve_body( $r );
+
+	// Base of relative URLs: the address reached after HTTP redirections.
+	$base = $site;
+	if ( isset( $r['http_response'] ) && is_object( $r['http_response'] ) && method_exists( $r['http_response'], 'get_response_object' ) ) {
+		$base = (string) $r['http_response']->get_response_object()->url;
 	}
 
 	$candidates = array();
@@ -139,9 +161,23 @@ function plco_fetch_from_html( $site ) {
 		if ( preg_match( '#(^|/)dist/|logo|icon|avatar|favicon#i', $src ) ) {
 			continue;
 		}
-		return WP_Http::make_absolute_url( $src, $site );
+		$src = WP_Http::make_absolute_url( $src, $base );
+
+		// Coppermine: thumb_x.jpg -> normal_x.jpg (intermediate), x.jpg (original).
+		if ( preg_match( '#^(.*/)thumb_([^/?]+)$#', $src, $t ) ) {
+			return array( $t[1] . 'normal_' . $t[2], $t[1] . $t[2], $src );
+		}
+		return array( $src );
 	}
-	return null;
+
+	// No image: follow a JavaScript or meta refresh redirection, once.
+	if ( ! $depth
+		&& ( preg_match( '/(?:window|document)\.location(?:\.href)?\s*=\s*["\']([^"\']+)["\']/i', $html, $m )
+			|| preg_match( '/<meta[^>]+http-equiv=["\']?refresh["\']?[^>]+content=["\'][^"\']*url=([^"\'>\s]+)/i', $html, $m ) ) ) {
+		return plco_fetch_from_html( WP_Http::make_absolute_url( html_entity_decode( $m[1], ENT_QUOTES ), $base ), 1 );
+	}
+
+	return array();
 }
 
 /**
@@ -250,15 +286,23 @@ function plco_fetch_refresh_member( $post_id ) {
 		return 'skipped';
 	}
 
-	$entry  = plco_fetch_entry( $post_id );
-	$source = 'piwigo';
-	$src    = plco_fetch_from_piwigo( $site );
-	if ( ! $src ) {
-		$source = 'page';
-		$src    = plco_fetch_from_html( $site );
+	$entry      = plco_fetch_entry( $post_id );
+	$source     = 'piwigo';
+	$piwigo     = plco_fetch_from_piwigo( $site );
+	$candidates = $piwigo ? array( $piwigo ) : array();
+	if ( ! $candidates ) {
+		$source     = 'page';
+		$candidates = plco_fetch_from_html( $site );
 	}
 
-	$file = $src ? plco_fetch_store( $src, $post_id ) : new WP_Error( 'plco_none', __( 'No photo found on the website.', 'planche-contact' ) );
+	$src  = '';
+	$file = new WP_Error( 'plco_none', __( 'No photo found on the website.', 'planche-contact' ) );
+	foreach ( $candidates as $src ) {
+		$file = plco_fetch_store( $src, $post_id );
+		if ( ! is_wp_error( $file ) ) {
+			break;
+		}
+	}
 
 	if ( is_wp_error( $file ) ) {
 		$entry['error']      = $file->get_error_message();

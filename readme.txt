@@ -70,7 +70,7 @@ This plugin connects to external services only if you enable **Automatic photos*
 When it is on, the server of your site requests, for each visible member that has a website and no film photo of its own:
 
 * the Piwigo web service of the member website (`ws.php`, method `pwg.categories.getImages`), to get a random photo when the website is a Piwigo gallery;
-* otherwise, the home page of the member website, to read its page image (`og:image`) or first image;
+* otherwise, the home page of the member website, to read its page image (`og:image`) or first image (a page that only redirects in JavaScript is followed once; for a Coppermine gallery, the larger version of a thumbnail is requested);
 * then the chosen image file, which is cropped and stored in your uploads folder.
 
 These requests are made once a week (WP-Cron), when a member is saved, and when you click "Refresh photos now". They send no personal data: only the URLs above and a user agent containing the plugin version and your site address. Visitors of your site never connect to member websites; they are served the local copies.

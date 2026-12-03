@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Planche Contact 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-03 20:12+0100\n"
+"POT-Creation-Date: 2026-12-03 20:19+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -124,28 +124,28 @@ msgid "Member websites"
 msgstr "Sites des adhérents"
 
 #. translators: %d: HTTP status code.
-#: includes/film-fetch.php:77 includes/film-fetch.php:176
+#: includes/film-fetch.php:79 includes/film-fetch.php:212
 #, php-format
 msgid "HTTP error %d"
 msgstr "Erreur HTTP %d"
 
-#: includes/film-fetch.php:261
+#: includes/film-fetch.php:299
 msgid "No photo found on the website."
 msgstr "Aucune photo trouvée sur le site."
 
 #. translators: %s: date.
-#: includes/film-fetch.php:470
+#: includes/film-fetch.php:514
 #, php-format
 msgid "Automatic photo, fetched on %s from the member website."
 msgstr "Photo automatique, récupérée le %s sur le site du membre."
 
 #. translators: %s: error message.
-#: includes/film-fetch.php:478
+#: includes/film-fetch.php:522
 #, php-format
 msgid "No automatic photo: %s"
 msgstr "Pas de photo automatique : %s"
 
-#: includes/film-fetch.php:483
+#: includes/film-fetch.php:527
 msgid ""
 "An automatic photo will be fetched from the website when the member is saved."
 msgstr ""
@@ -153,16 +153,16 @@ msgstr ""
 "membre."
 
 #. translators: 1: number of updated photos, 2: number of failures.
-#: includes/film-fetch.php:506
+#: includes/film-fetch.php:550
 #, php-format
 msgid "Photos refreshed: %1$d updated, %2$d failed."
 msgstr "Photos rafraîchies : %1$d mises à jour, %2$d échecs."
 
-#: includes/film-fetch.php:514 includes/settings.php:164
+#: includes/film-fetch.php:558 includes/settings.php:164
 msgid "Automatic photos"
 msgstr "Photos automatiques"
 
-#: includes/film-fetch.php:515
+#: includes/film-fetch.php:559
 msgid ""
 "Photos are refreshed once a week. You can also refresh them now; this can "
 "take a minute."
@@ -170,11 +170,11 @@ msgstr ""
 "Les photos sont rafraîchies une fois par semaine. Vous pouvez aussi les "
 "rafraîchir maintenant ; cela peut prendre une minute."
 
-#: includes/film-fetch.php:519
+#: includes/film-fetch.php:563
 msgid "Refresh photos now"
 msgstr "Rafraîchir les photos maintenant"
 
-#: includes/film-fetch.php:530
+#: includes/film-fetch.php:574
 msgid "Sorry, you are not allowed to do that."
 msgstr "Désolé, vous n’avez pas l’autorisation de faire cela."
 
