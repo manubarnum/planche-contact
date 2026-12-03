@@ -39,7 +39,7 @@ function plco_get_members( $categories = array() ) {
 			'title'      => 'ASC',
 		),
 		'no_found_rows'          => true,
-		'update_post_term_cache' => false,
+		'update_post_term_cache' => (bool) $categories,
 		'meta_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			array(
 				'key'     => '_plco_hidden',
@@ -58,7 +58,19 @@ function plco_get_members( $categories = array() ) {
 		);
 	}
 
-	return get_posts( $args );
+	// Checked again in PHP: another plugin may rewrite the query (some do it
+	// during REST requests) and drop the meta or tax query.
+	return array_values(
+		array_filter(
+			get_posts( $args ),
+			function ( $post ) use ( $categories ) {
+				return 'plco_member' === $post->post_type
+					&& 'publish' === $post->post_status
+					&& ! get_post_meta( $post->ID, '_plco_hidden', true )
+					&& ( ! $categories || has_term( $categories, 'plco_category', $post ) );
+			}
+		)
+	);
 }
 
 /**

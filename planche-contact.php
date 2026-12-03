@@ -3,7 +3,7 @@
  * Plugin Name:       Planche Contact – Member & Partner Showcase
  * Plugin URI:        https://github.com/manubarnum/planche-contact
  * Description:       Showcase your members, benefactors and partners: manage them in a dedicated admin menu and display them as a logo grid, a scrolling film strip or a slideshow.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Emmanuel
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLCO_VERSION', '0.3.0' );
+define( 'PLCO_VERSION', '0.3.1' );
 define( 'PLCO_FILE', __FILE__ );
 define( 'PLCO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLCO_URL', plugin_dir_url( __FILE__ ) );
