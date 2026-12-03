@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Planche Contact 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-03 19:01+0100\n"
+"POT-Creation-Date: 2026-12-03 19:52+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -25,7 +25,10 @@ msgstr "Planche Contact – Vitrine des adhérents et partenaires"
 msgid ""
 "Showcase your members, benefactors and partners: manage them in a dedicated "
 "admin menu and display their logos in a grid with a shortcode."
-msgstr "Mettez en valeur vos adhérents, bienfaiteurs et partenaires : gérez-les dans un menu d’administration dédié et affichez leurs logos en grille avec un code court."
+msgstr ""
+"Mettez en valeur vos adhérents, bienfaiteurs et partenaires : gérez-les dans "
+"un menu d’administration dédié et affichez leurs logos en grille avec un "
+"code court."
 
 #: includes/admin.php:21
 msgid "Member name"
@@ -41,7 +44,9 @@ msgstr "Site web"
 
 #: includes/admin.php:59
 msgid "Optional. The logo will link to this address (opens in a new tab)."
-msgstr "Facultatif. Le logo renverra vers cette adresse (ouverture dans un nouvel onglet)."
+msgstr ""
+"Facultatif. Le logo renverra vers cette adresse (ouverture dans un nouvel "
+"onglet)."
 
 #: includes/admin.php:63
 msgid "Hide this member from the public display"
@@ -51,7 +56,9 @@ msgstr "Masquer ce membre de l’affichage public"
 msgid ""
 "Display order: use the \"Order\" field of the \"Attributes\" box (lowest "
 "first, then by name)."
-msgstr "Ordre d’affichage : utilisez le champ « Ordre » de l’encadré « Attributs » (le plus petit en premier, puis par nom)."
+msgstr ""
+"Ordre d’affichage : utilisez le champ « Ordre » de l’encadré « Attributs "
+"» (le plus petit en premier, puis par nom)."
 
 #: includes/admin.php:112 includes/post-type.php:31
 msgid "Logo"
@@ -193,10 +200,10 @@ msgstr "Bienfaiteur"
 msgid "Partner"
 msgstr "Partenaire"
 
-#: includes/shortcode.php:95
+#: includes/shortcode.php:96
 msgid "(opens in a new tab)"
 msgstr "(s’ouvre dans un nouvel onglet)"
 
-#: includes/shortcode.php:103
+#: includes/shortcode.php:104
 msgid "Logos"
 msgstr "Logos"

@@ -11,11 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Registers the front-end stylesheet (enqueued only when the shortcode renders).
+ *
+ * Registered on init, not wp_enqueue_scripts: block themes render template
+ * parts (and their shortcodes) before wp_head, so the style must already exist.
  */
 function plco_register_assets() {
 	wp_register_style( 'planche-contact', PLCO_URL . 'assets/css/planche-contact.css', array(), PLCO_VERSION );
 }
-add_action( 'wp_enqueue_scripts', 'plco_register_assets' );
+add_action( 'init', 'plco_register_assets' );
 
 /**
  * Returns the visible members, optionally restricted to category slugs.
@@ -68,9 +71,7 @@ function plco_logos_html( $categories = array(), $title = '' ) {
 		return '';
 	}
 
-	if ( wp_style_is( 'planche-contact', 'registered' ) ) {
-		wp_enqueue_style( 'planche-contact' );
-	}
+	wp_enqueue_style( 'planche-contact' );
 
 	$items = '';
 	foreach ( $members as $member ) {
