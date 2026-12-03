@@ -95,6 +95,17 @@ function plco_register_content_types() {
 
 	register_post_meta(
 		'plco_member',
+		'_plco_film_image',
+		array(
+			'type'              => 'integer',
+			'single'            => true,
+			'sanitize_callback' => 'absint',
+			'auth_callback'     => 'plco_meta_auth',
+		)
+	);
+
+	register_post_meta(
+		'plco_member',
 		'_plco_hidden',
 		array(
 			'type'              => 'boolean',

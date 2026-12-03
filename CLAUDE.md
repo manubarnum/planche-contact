@@ -12,7 +12,13 @@ WordPress plugin "Planche Contact – Member & Partner Showcase". Public repo, G
 | Taxonomy | `plco_category` (default term slugs: `adherent`, `bienfaiteur`, `partenaire`) |
 | Meta: website | `_plco_url` |
 | Meta: hidden flag | `_plco_hidden` (`1` = hidden; absent = visible) |
-| Shortcode | `[planche_contact_logos categorie="…" titre="…"]` (aliases `category`, `title`) |
+| Meta: film photo | `_plco_film_image` (attachment ID) |
+| Meta: automatic photo state | `_plco_film_auto` (array: file, source, origin, site, fetched_at / error) |
+| Option | `plco_settings` (film_height, film_length, film_mobile, auto_fetch) |
+| Cron hooks | `plco_film_refresh` (weekly), `plco_film_refresh_one` |
+| Public API | `plco_get_member_film_image_url()`, filters `plco_display_modes`, `plco_member_film_image_url` |
+| Shortcode | `[planche_contact categorie="…" affichage="grille\|pellicule" titre="…"]` (aliases `category`, `display` = `grid\|film`, `title`) |
+| Legacy shortcode (keep) | `[planche_contact_logos …]` = `[planche_contact affichage="grille" …]` |
 
 Logo = featured image, order = `menu_order`, name = post title.
 
@@ -21,7 +27,7 @@ Logo = featured image, order = `menu_order`, name = post title.
 - All user-facing strings in English, wrapped in i18n functions (`__()`, `esc_html__()`, `esc_attr__()`, `_x()`…) with the `planche-contact` text domain. Add a `translators:` comment for every placeholder.
 - Escape late (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`), sanitize early (`sanitize_*`, `esc_url_raw`, `absint`), always `wp_unslash()` `$_POST` data.
 - Every form: nonce (`wp_nonce_field` / `wp_verify_nonce`) + `current_user_can()`.
-- No external calls (no remote HTTP, CDN, fonts, tracking). Assets are local only.
+- No external calls (no remote HTTP, CDN, fonts, tracking). Assets are local only. Single exception: automatic film photos (`includes/film-fetch.php`), opt-in setting off by default, server-side only, documented in readme.txt "External services". Keep that section in sync with any change.
 - No PHP short tags, no closures stored in options; PHP 7.4 compatible syntax (no `match`, no named arguments, no union types).
 - Every PHP file starts with the `ABSPATH` guard.
 - Do not delete user data on uninstall (deliberate choice for now).
@@ -57,7 +63,10 @@ unzip -l dist/planche-contact-X.Y.Z.zip   # must not contain CLAUDE.md, .git*, d
 - `planche-contact.php` — header, constants, includes, activation hook.
 - `includes/post-type.php` — post type, taxonomy, meta registration, default terms.
 - `includes/admin.php` — meta box, save handler, list columns, ordering, post states.
-- `includes/shortcode.php` — `[planche_contact_logos]` rendering.
-- `assets/css/planche-contact.css` — front-end grid styles (enqueued only when the shortcode renders).
+- `includes/settings.php` — settings page (Settings API), `plco_get_settings()`, film frame geometry.
+- `includes/display.php` — `[planche_contact]` shortcode, display modes registry (`plco_display_modes` filter), grid and film renderers, `plco_get_member_film_image_url()`.
+- `includes/film-fetch.php` — opt-in automatic film photos (Piwigo / og:image), cron, refresh button.
+- `assets/css/planche-contact.css`, `assets/css/film.css` — front-end styles, registered on `init` and enqueued only when a display renders (block themes render template parts before `wp_head`).
+- `assets/js/admin-media.js` — film photo picker (admin only).
 - `languages/` — POT + bundled translations.
 - `bin/` — dev scripts (excluded from the zip).

@@ -1,0 +1,170 @@
+/*
+ * Planche Contact – film display ([planche_contact affichage="pellicule"]).
+ *
+ * A black strip of negative. Sprocket holes are drawn on the track itself so
+ * they scroll with the frames. Hole period: 11px; one frame + its gap is a
+ * multiple of it, so the loop at -50% is seamless. Strip height: 11 + frame
+ * + 11. Frame sizes and the maximum length come from the settings through
+ * --plco-film-frame-w, --plco-film-frame-h and --plco-film-max.
+ *
+ * Themes can set --plco-film-gutter (side margin of the header) so that, on
+ * phones, the strip runs from edge to edge of the screen.
+ */
+.plco-film {
+	--plco-film-bg: #161512;
+	--plco-film-hole: #e9e3d4;
+	--plco-film-mark: #e8a33d;
+	flex: 0 1 var(--plco-film-max, 440px);
+	min-width: 0;
+	max-width: var(--plco-film-max, 440px);
+	overflow: hidden;
+	border-radius: 3px;
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.plco-film__track {
+	display: flex;
+	width: max-content;
+	margin: 0;
+	padding: 11px 0;
+	list-style: none;
+	background:
+		repeating-linear-gradient(90deg, transparent 0 5px, var(--plco-film-hole) 5px 10px, transparent 10px 11px) left top 3px / 100% 5px no-repeat,
+		repeating-linear-gradient(90deg, transparent 0 5px, var(--plco-film-hole) 5px 10px, transparent 10px 11px) left bottom 3px / 100% 5px no-repeat,
+		var(--plco-film-bg);
+	animation: plco-film-scroll var(--plco-film-duration, 48s) linear infinite;
+}
+
+.plco-film:hover .plco-film__track,
+.plco-film:focus-within .plco-film__track {
+	animation-play-state: paused;
+}
+
+@keyframes plco-film-scroll {
+	to { transform: translateX(-50%); }
+}
+
+.plco-film__frame {
+	flex: 0 0 var(--plco-film-frame-w, 88px);
+	margin: 0 11px 0 0;
+	padding: 0;
+}
+
+.plco-film__frame a,
+.plco-film__still {
+	position: relative;
+	display: block;
+	width: var(--plco-film-frame-w, 88px);
+	height: var(--plco-film-frame-h, 58px);
+	border-radius: 2px;
+	overflow: hidden;
+	outline-offset: 2px;
+}
+
+.plco-film__frame img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	/* Some themes round every image. */
+	border-radius: 0 !important;
+	object-fit: cover;
+	filter: sepia(0.45) saturate(0.85) contrast(1.05);
+	transition: filter 0.2s ease;
+}
+
+.plco-film__frame a:hover img,
+.plco-film__frame a:focus-visible img {
+	filter: none;
+}
+
+.plco-film__frame a:focus-visible {
+	outline: 2px solid var(--plco-film-mark);
+}
+
+/* Edge marking of the film */
+.plco-film__name {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 1px 3px;
+	font: 700 0.5625rem/1.3 ui-monospace, "DejaVu Sans Mono", monospace;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--plco-film-mark);
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.plco-film { overflow-x: auto; }
+	.plco-film__track { animation: none; }
+	.plco-film__frame[aria-hidden="true"] { display: none; }
+}
+
+/*
+ * Phones (under 900px): the strip only shows with the plco-film--mobile class
+ * ("On phones" setting). It takes the full line and no longer scrolls by
+ * itself: a moving frame is hard to tap, and there is no hover to pause it.
+ * It is swiped and snaps to the edge of a frame; a short back-and-forth on
+ * load shows that it moves.
+ */
+@media (max-width: 900px) {
+	.plco-film { display: none; }
+
+	.plco-film.plco-film--mobile {
+		display: block;
+		order: 3;
+		flex: 1 1 100%;
+		width: calc(100% + 2 * var(--plco-film-gutter, 0px));
+		max-width: none;
+		margin: 0 calc(-1 * var(--plco-film-gutter, 0px)) !important;
+		border-radius: 0;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-padding-left: var(--plco-film-gutter, 0px);
+		scrollbar-width: none;
+		-webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+		mask-image: linear-gradient(90deg, #000 88%, transparent);
+	}
+
+	.plco-film--mobile::-webkit-scrollbar { display: none; }
+
+	/* 84 × 56 frames whatever the height setting: set on the track, they
+	   override those of the strip's inline style. */
+	.plco-film--mobile .plco-film__track {
+		--plco-film-frame-w: 84px;
+		--plco-film-frame-h: 56px;
+		padding-left: var(--plco-film-gutter, 0px);
+		padding-right: 5px;
+		animation: plco-film-hint 1.4s ease-in-out 0.8s 1 both;
+	}
+
+	.plco-film--mobile .plco-film__frame { scroll-snap-align: start; }
+
+	/* The second copy is only used by the automatic loop. */
+	.plco-film--mobile .plco-film__frame[aria-hidden="true"] { display: none; }
+
+	/* No hover on touch screens: frames in colour, larger names. */
+	.plco-film--mobile .plco-film__frame img { filter: none; }
+
+	.plco-film--mobile .plco-film__name {
+		padding: 2px 4px;
+		font-size: 0.6875rem;
+		letter-spacing: 0.03em;
+	}
+}
+
+@keyframes plco-film-hint {
+	0%, 100% { transform: none; }
+	45% { transform: translateX(-40px); }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+	.plco-film--mobile .plco-film__track { animation: none; }
+}
