@@ -4,11 +4,11 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Showcase your members, benefactors and partners in a dedicated admin menu, and display them as a logo grid or a scrolling film strip.
+Showcase your members, benefactors and partners in a dedicated admin menu, and display them as a logo grid, a scrolling film strip or a slideshow.
 
 == Description ==
 
@@ -20,10 +20,11 @@ Planche Contact gives associations, clubs and small organizations a simple place
 * For each member: name, website, logo (featured image), film photo, display order and a visible/hidden switch.
 * Categories to group members. "Member", "Benefactor" and "Partner" are created on activation; add as many as you need.
 * Admin list with logo, category, link and order columns, sorted by order then name.
-* Two display modes:
-    * **Grid**: a grid of logos. Members without a logo are shown by name.
+* Three display modes, each with its settings:
+    * **Grid**: a grid of logos (size, spacing, alignment). Members without a logo are shown by name.
     * **Film**: a strip of negative scrolling through member photos, paused on hover, swiped with the finger on phones. Pure CSS, no JavaScript on the front end.
-* Optional automatic photos for the film, fetched from member websites by the server (off by default, see "External services").
+    * **Slideshow**: one member at a time, fading to the next by itself, made for a column or a sidebar (width, format, duration, names, optional buttons). Pauses on hover.
+* Optional automatic photos for the film, fetched from member websites by the server for the categories you choose (off by default, see "External services"). Partners keep their logo.
 * Links open in a new tab. No single page per member, no tracking.
 * Translation ready. French translation included.
 
@@ -33,9 +34,9 @@ Planche Contact gives associations, clubs and small organizations a simple place
 
 Attributes:
 
-* `affichage` (or `display`): `grille` / `grid` (default) or `pellicule` / `film`.
+* `affichage` (or `display`): `grille` / `grid` (default), `pellicule` / `film` or `diaporama` / `slideshow`.
 * `categorie` (or `category`): category slug, or several slugs separated by commas. Example: `categorie="partenaire"`.
-* `titre` (or `title`): heading above the grid; for the film, the accessible name of the strip.
+* `titre` (or `title`): heading above the grid or the slideshow; for the film, the accessible name of the strip.
 
 Examples:
 
@@ -43,19 +44,31 @@ Examples:
 
 `[planche_contact categorie="adherent" affichage="pellicule"]`
 
+`[planche_contact categorie="partenaire" affichage="diaporama"]`
+
 `[planche_contact_logos]` (version 0.1) still works and shows the grid.
 
 Default category slugs are `adherent`, `bienfaiteur` and `partenaire`. They stay the same whatever the site language, so shortcodes keep working if you translate the category names.
 
 **Film photos**
 
-Each member can have a "Film photo", chosen from the media library and cropped to 3:2. Members without a film photo are left out of the film, unless automatic photos are enabled and one was found. The film height, maximum length and display on phones are set in **Planche Contact → Settings**.
+Each member can have a "Film photo", chosen from the media library and cropped to 3:2. Members without a film photo are left out of the film, unless automatic photos are enabled and one was found.
+
+**Slideshow pictures**
+
+Each slide shows the member's film photo, otherwise its logo, otherwise an automatic photo (members without a logo only), otherwise its name. Automatic photos are never shown instead of a logo.
+
+**Settings**
+
+**Planche Contact → Settings** holds the grid (logo height and width, spacing, alignment), film (height, length, display on phones), slideshow (width, format, duration, names, buttons) and automatic photos (on/off, categories) settings. If the SPIPHOTO Site plugin was used before, its filmstrip settings are imported once.
 
 **Styling**
 
-The grid uses the classes `plco-logos`, `plco-logos__list`, `plco-logos__item` and `plco-logos__name`. You can adjust sizes with CSS custom properties on `.plco-logos`: `--plco-logo-max-height`, `--plco-logo-max-width`, `--plco-gap-row`, `--plco-gap-column` and `--plco-max-width`.
+The grid uses the classes `plco-logos`, `plco-logos__list`, `plco-logos__item` and `plco-logos__name`; its sizes come from the settings.
 
 The film uses `plco-film`, `plco-film__track`, `plco-film__frame` and `plco-film__name`. Its colours are `--plco-film-bg`, `--plco-film-hole` and `--plco-film-mark`. On phones, set `--plco-film-gutter` on a parent to the side margin of your header so the strip runs from edge to edge.
+
+The slideshow uses `plco-slideshow`, `plco-slideshow__slide`, `plco-slideshow__media`, `plco-slideshow__name` and `plco-slideshow__controls`. Its backgrounds are `--plco-slideshow-bg` and `--plco-slideshow-logo-bg`.
 
 **For developers**
 
@@ -67,7 +80,7 @@ The film uses `plco-film`, `plco-film__track`, `plco-film__frame` and `plco-film
 
 This plugin connects to external services only if you enable **Automatic photos** in Planche Contact → Settings. This setting is off by default.
 
-When it is on, the server of your site requests, for each visible member that has a website and no film photo of its own:
+When it is on, the server of your site requests, for each visible member of the chosen categories (by default all but "Partner") that has a website and no film photo of its own:
 
 * the Piwigo web service of the member website (`ws.php`, method `pwg.categories.getImages`), to get a random photo when the website is a Piwigo gallery;
 * otherwise, when the website is a Lychee gallery (version 6 or later), its home page (for a session cookie) and its public albums list (`api/v2/Albums`), to get the cover of a random album;
@@ -99,11 +112,21 @@ Edit the member and tick "Hide this member from the public display". The member 
 
 The film only shows members with a photo: a film photo chosen in the member page, or an automatic photo when that setting is on.
 
+= Why does a partner show its logo and not a photo? =
+
+Partners keep their logo. Automatic photos are only fetched for the categories checked in the settings (by default all but "Partner"), and they are only used by the film: in the grid and the slideshow, a member with a logo always shows it.
+
 = What happens to my data if I delete the plugin? =
 
 Your members, categories and stored photos are kept.
 
 == Changelog ==
+
+= 0.3.0 =
+* New automatic slideshow display: `[planche_contact affichage="diaporama"]`, for a column or a sidebar, with optional previous / pause / next buttons.
+* Grid settings: logo height and width, spacing, alignment.
+* Automatic photos limited to chosen categories (by default all but "Partner"), stored at 480×320.
+* Film settings of the SPIPHOTO Site plugin imported once.
 
 = 0.2.0 =
 * New film display: `[planche_contact affichage="pellicule"]`.
@@ -116,6 +139,9 @@ Your members, categories and stored photos are kept.
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
+
+= 0.3.0 =
+New slideshow display and grid settings. Automatic photos are no longer fetched for partners.
 
 = 0.2.0 =
 New film display and settings page. Existing shortcodes keep working.

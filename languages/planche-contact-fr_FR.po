@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Planche Contact 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-03 20:25+0100\n"
+"POT-Creation-Date: 2026-12-03 20:37+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -24,11 +24,12 @@ msgstr "Planche Contact – Vitrine des adhérents et partenaires"
 #: planche-contact.php:5
 msgid ""
 "Showcase your members, benefactors and partners: manage them in a dedicated "
-"admin menu and display them as a logo grid or a scrolling film strip."
+"admin menu and display them as a logo grid, a scrolling film strip or a "
+"slideshow."
 msgstr ""
 "Mettez en valeur vos adhérents, bienfaiteurs et partenaires : gérez-les dans "
-"un menu d’administration dédié et affichez-les en grille de logos ou en "
-"pellicule qui défile."
+"un menu d’administration dédié et affichez-les en grille de logos, en "
+"pellicule qui défile ou en diaporama."
 
 #: includes/admin.php:21
 msgid "Member name"
@@ -81,79 +82,79 @@ msgstr "Photo affichée dans la pellicule (recadrée en 3:2). Distincte du logo.
 msgid "Use this photo"
 msgstr "Utiliser cette photo"
 
-#: includes/admin.php:165 includes/post-type.php:31
+#: includes/admin.php:166 includes/post-type.php:31
 msgid "Logo"
 msgstr "Logo"
 
-#: includes/admin.php:166
+#: includes/admin.php:167
 msgid "Name"
 msgstr "Nom"
 
-#: includes/admin.php:167
+#: includes/admin.php:168
 msgid "Category"
 msgstr "Catégorie"
 
-#: includes/admin.php:168
+#: includes/admin.php:169
 msgid "Link"
 msgstr "Lien"
 
-#: includes/admin.php:169
+#: includes/admin.php:170
 msgid "Order"
 msgstr "Ordre"
 
-#: includes/admin.php:249
+#: includes/admin.php:250
 msgid "Hidden"
 msgstr "Masqué"
 
-#: includes/display.php:147
+#: includes/display.php:151 includes/slideshow.php:111
 msgid "(opens in a new tab)"
 msgstr "(s’ouvre dans un nouvel onglet)"
 
-#: includes/display.php:156
+#: includes/display.php:160
 msgid "Logos"
 msgstr "Logos"
 
 #. translators: %s: member name.
-#: includes/display.php:241
+#: includes/display.php:311
 #, php-format
 msgid "%s (website, opens in a new tab)"
 msgstr "%s (site web, s’ouvre dans un nouvel onglet)"
 
-#: includes/display.php:258
+#: includes/display.php:328
 msgid "Member websites"
 msgstr "Sites des adhérents"
 
 #. translators: %d: HTTP status code.
-#: includes/film-fetch.php:80 includes/film-fetch.php:302
+#: includes/film-fetch.php:94 includes/film-fetch.php:316
 #, php-format
 msgid "HTTP error %d"
 msgstr "Erreur HTTP %d"
 
-#: includes/film-fetch.php:325
+#: includes/film-fetch.php:339
 msgid "Image too small."
 msgstr "Image trop petite."
 
-#: includes/film-fetch.php:334
+#: includes/film-fetch.php:348
 msgid "The photo could not be saved."
 msgstr "La photo n’a pas pu être enregistrée."
 
-#: includes/film-fetch.php:409
+#: includes/film-fetch.php:427
 msgid "No photo found on the website."
 msgstr "Aucune photo trouvée sur le site."
 
 #. translators: %s: date.
-#: includes/film-fetch.php:624
+#: includes/film-fetch.php:668
 #, php-format
 msgid "Automatic photo, fetched on %s from the member website."
 msgstr "Photo automatique, récupérée le %s sur le site du membre."
 
 #. translators: %s: error message.
-#: includes/film-fetch.php:632
+#: includes/film-fetch.php:676
 #, php-format
 msgid "No automatic photo: %s"
 msgstr "Pas de photo automatique : %s"
 
-#: includes/film-fetch.php:637
+#: includes/film-fetch.php:681
 msgid ""
 "An automatic photo will be fetched from the website when the member is saved."
 msgstr ""
@@ -161,16 +162,17 @@ msgstr ""
 "membre."
 
 #. translators: 1: number of updated photos, 2: number of failures.
-#: includes/film-fetch.php:660
+#: includes/film-fetch.php:704
 #, php-format
 msgid "Photos refreshed: %1$d updated, %2$d failed."
 msgstr "Photos rafraîchies : %1$d mises à jour, %2$d échecs."
 
-#: includes/film-fetch.php:668 includes/settings.php:164
+#: includes/film-fetch.php:712 includes/settings.php:359
+#: includes/settings.php:362
 msgid "Automatic photos"
 msgstr "Photos automatiques"
 
-#: includes/film-fetch.php:669
+#: includes/film-fetch.php:713
 msgid ""
 "Photos are refreshed once a week. You can also refresh them now; this can "
 "take a minute."
@@ -178,11 +180,11 @@ msgstr ""
 "Les photos sont rafraîchies une fois par semaine. Vous pouvez aussi les "
 "rafraîchir maintenant ; cela peut prendre une minute."
 
-#: includes/film-fetch.php:673
+#: includes/film-fetch.php:717
 msgid "Refresh photos now"
 msgstr "Rafraîchir les photos maintenant"
 
-#: includes/film-fetch.php:684
+#: includes/film-fetch.php:728
 msgid "Sorry, you are not allowed to do that."
 msgstr "Désolé, vous n’avez pas l’autorisation de faire cela."
 
@@ -314,19 +316,81 @@ msgstr "Toutes les pages"
 msgid "Never"
 msgstr "Jamais"
 
-#: includes/settings.php:99
+#: includes/settings.php:32
+msgid "Centered"
+msgstr "Centré"
+
+#: includes/settings.php:33
+msgid "Left"
+msgstr "À gauche"
+
+#: includes/settings.php:34
+msgid "Right"
+msgstr "À droite"
+
+#: includes/settings.php:45
+msgid "3:2 (photo)"
+msgstr "3:2 (photo)"
+
+#: includes/settings.php:48
+msgid "Square"
+msgstr "Carré"
+
+#: includes/settings.php:203
 msgid "Planche Contact Settings"
 msgstr "Réglages de Planche Contact"
 
-#: includes/settings.php:100
+#: includes/settings.php:204
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/settings.php:125
+#: includes/settings.php:287
+msgid "Grid display"
+msgstr "Grille"
+
+#: includes/settings.php:288
+msgid ""
+"Logos side by side, wrapping to the next line. Members without a logo are "
+"shown by name. Use it with [planche_contact] or [planche_contact "
+"affichage=\"grille\"]."
+msgstr ""
+"Logos côte à côte, qui passent à la ligne. Les membres sans logo s’affichent "
+"par leur nom. À utiliser avec [planche_contact] ou [planche_contact "
+"affichage=\"grille\"]."
+
+#: includes/settings.php:291
+msgid "From 40 to 200px."
+msgstr "De 40 à 200 px."
+
+#: includes/settings.php:291
+msgid "Logo maximum height"
+msgstr "Hauteur maximale des logos"
+
+#: includes/settings.php:292
+msgid "From 60 to 400px."
+msgstr "De 60 à 400 px."
+
+#: includes/settings.php:292
+msgid "Logo maximum width"
+msgstr "Largeur maximale des logos"
+
+#: includes/settings.php:293
+msgid "Space between two logos, from 0 to 80px."
+msgstr "Espace entre deux logos, de 0 à 80 px."
+
+#: includes/settings.php:293
+msgid "Spacing"
+msgstr "Espacement"
+
+#: includes/settings.php:294
+msgid "Alignment"
+msgstr "Alignement"
+
+#: includes/settings.php:298
 msgid "Film display"
 msgstr "Pellicule"
 
-#: includes/settings.php:126
+#: includes/settings.php:299
 msgid ""
 "A strip of negative that scrolls through the member photos. Use it with "
 "[planche_contact affichage=\"pellicule\"]. On screens narrower than 900px, "
@@ -336,39 +400,99 @@ msgstr ""
 "[planche_contact affichage=\"pellicule\"]. Sur les écrans de moins de 900 px "
 "de large, elle se fait glisser au doigt au lieu de défiler seule."
 
-#: includes/settings.php:130
+#: includes/settings.php:304
 msgid "Height"
 msgstr "Hauteur"
 
 #. translators: 1: frame width in pixels, 2: frame height in pixels.
-#: includes/settings.php:137
+#: includes/settings.php:310
 #, php-format
 msgid "From 60 to 120px. Current frames: %1$d × %2$d px."
 msgstr "De 60 à 120 px. Vues actuelles : %1$d × %2$d px."
 
-#: includes/settings.php:146
-msgid "Maximum length"
-msgstr "Longueur maximale"
-
-#: includes/settings.php:149
+#: includes/settings.php:315
 msgid "From 200 to 800px. The film gets shorter when there is not enough room."
 msgstr "De 200 à 800 px. La pellicule se raccourcit si la place manque."
 
-#: includes/settings.php:153
+#: includes/settings.php:315
+msgid "Maximum length"
+msgstr "Longueur maximale"
+
+#: includes/settings.php:316
 msgid "On phones"
 msgstr "Sur téléphone"
 
-#: includes/settings.php:160
+#: includes/settings.php:316
 msgid "Screens narrower than 900px."
 msgstr "Écrans de moins de 900 px de large."
 
-#: includes/settings.php:168
+#: includes/settings.php:320
+msgid "Slideshow display"
+msgstr "Diaporama"
+
+#: includes/settings.php:321
+msgid ""
+"One member at a time, fading to the next by itself, with optional buttons. "
+"Made for a column or a sidebar. Use it with [planche_contact "
+"affichage=\"diaporama\"]. Each member shows its film photo, otherwise its "
+"logo, otherwise an automatic photo, otherwise its name."
+msgstr ""
+"Un membre à la fois, en fondu vers le suivant de lui-même, avec des boutons "
+"en option. Pensé pour une colonne ou une barre latérale. À utiliser avec "
+"[planche_contact affichage=\"diaporama\"]. Chaque membre affiche sa photo de "
+"pellicule, sinon son logo, sinon une photo automatique, sinon son nom."
+
+#: includes/settings.php:324
+msgid "From 160 to 800px. The slideshow gets narrower in a narrow column."
+msgstr "De 160 à 800 px. Le diaporama se rétrécit dans une colonne étroite."
+
+#: includes/settings.php:324
+msgid "Maximum width"
+msgstr "Largeur maximale"
+
+#: includes/settings.php:325
+msgid "Format"
+msgstr "Format"
+
+#: includes/settings.php:326
+msgid "Duration of a slide"
+msgstr "Durée d’une vue"
+
+#: includes/settings.php:326
+msgid ""
+"From 2 to 15 seconds. The slideshow pauses on hover; for visitors who prefer "
+"reduced motion, slides change without fading."
+msgstr ""
+"De 2 à 15 secondes. Le diaporama s’arrête au survol ; pour les visiteurs qui "
+"préfèrent réduire les animations, les vues changent sans fondu."
+
+#: includes/settings.php:326
+msgid "s"
+msgstr "s"
+
+#: includes/settings.php:329
+msgid "Names"
+msgstr "Noms"
+
+#: includes/settings.php:334
+msgid "Show the member name under each slide"
+msgstr "Afficher le nom du membre sous chaque vue"
+
+#: includes/settings.php:339
+msgid "Buttons"
+msgstr "Boutons"
+
+#: includes/settings.php:344
+msgid "Show previous, pause and next buttons under the slideshow"
+msgstr "Afficher les boutons précédent, pause et suivant sous le diaporama"
+
+#: includes/settings.php:366
 msgid "Fetch a photo from the website of members who have no film photo"
 msgstr ""
 "Récupérer une photo sur le site des membres qui n’ont pas de photo de "
 "pellicule"
 
-#: includes/settings.php:170
+#: includes/settings.php:368
 msgid ""
 "Off by default. When on, this server contacts each member website once a "
 "week (a random photo from a Piwigo or Lychee gallery, otherwise the page "
@@ -380,3 +504,52 @@ msgstr ""
 "Lychee, sinon l’image de la page d’accueil). Les photos sont recadrées et "
 "enregistrées sur ce site : les visiteurs ne se connectent jamais aux sites "
 "des membres."
+
+#: includes/settings.php:372 includes/settings.php:375
+msgid "Categories"
+msgstr "Catégories"
+
+#: includes/settings.php:385
+msgid ""
+"Only members of these categories get an automatic photo. It is used by the "
+"film only; elsewhere, a member with a logo always shows the logo. A partner "
+"who is also in a checked category gets a photo for the film."
+msgstr ""
+"Seuls les membres de ces catégories reçoivent une photo automatique. Elle ne "
+"sert qu’à la pellicule ; ailleurs, un membre qui a un logo affiche toujours "
+"son logo. Un partenaire qui est aussi dans une catégorie cochée reçoit une "
+"photo pour la pellicule."
+
+#: includes/slideshow.php:118
+msgid "slide"
+msgstr "vue"
+
+#. translators: 1: slide number, 2: number of slides.
+#: includes/slideshow.php:120
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d sur %2$d"
+
+#: includes/slideshow.php:135
+msgid "Previous slide"
+msgstr "Vue précédente"
+
+#: includes/slideshow.php:136
+msgid "Pause the slideshow"
+msgstr "Mettre le diaporama en pause"
+
+#: includes/slideshow.php:137
+msgid "Play the slideshow"
+msgstr "Relancer le diaporama"
+
+#: includes/slideshow.php:138
+msgid "Next slide"
+msgstr "Vue suivante"
+
+#: includes/slideshow.php:144
+msgid "Members"
+msgstr "Membres"
+
+#: includes/slideshow.php:148
+msgid "carousel"
+msgstr "carrousel"
