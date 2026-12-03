@@ -4,55 +4,89 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Showcase your members, benefactors and partners: a dedicated admin menu and a responsive grid of their logos, displayed with a shortcode.
+Showcase your members, benefactors and partners in a dedicated admin menu, and display them as a logo grid or a scrolling film strip.
 
 == Description ==
 
-Planche Contact gives associations, clubs and small organizations a simple place to manage the people and organizations that support them, and to display their logos anywhere on the site.
+Planche Contact gives associations, clubs and small organizations a simple place to manage the people and organizations that support them, and to choose how to showcase them on the site.
 
 **Features**
 
 * A dedicated "Planche Contact" admin menu to manage members.
-* For each member: name, website, logo (featured image), display order and a visible/hidden switch.
+* For each member: name, website, logo (featured image), film photo, display order and a visible/hidden switch.
 * Categories to group members. "Member", "Benefactor" and "Partner" are created on activation; add as many as you need.
 * Admin list with logo, category, link and order columns, sorted by order then name.
-* A shortcode to display a grid of logos. Members without a logo are shown by name. Links open in a new tab.
-* No single page per member, no tracking, no external requests.
+* Two display modes:
+    * **Grid**: a grid of logos. Members without a logo are shown by name.
+    * **Film**: a strip of negative scrolling through member photos, paused on hover, swiped with the finger on phones. Pure CSS, no JavaScript on the front end.
+* Optional automatic photos for the film, fetched from member websites by the server (off by default, see "External services").
+* Links open in a new tab. No single page per member, no tracking.
 * Translation ready. French translation included.
 
 **Shortcode**
 
-`[planche_contact_logos]` displays every visible member.
+`[planche_contact]` displays every visible member as a grid.
 
 Attributes:
 
+* `affichage` (or `display`): `grille` / `grid` (default) or `pellicule` / `film`.
 * `categorie` (or `category`): category slug, or several slugs separated by commas. Example: `categorie="partenaire"`.
-* `titre` (or `title`): optional heading displayed above the grid.
+* `titre` (or `title`): heading above the grid; for the film, the accessible name of the strip.
 
-Example:
+Examples:
 
-`[planche_contact_logos categorie="partenaire" titre="Our partners"]`
+`[planche_contact categorie="partenaire" titre="Our partners"]`
+
+`[planche_contact categorie="adherent" affichage="pellicule"]`
+
+`[planche_contact_logos]` (version 0.1) still works and shows the grid.
 
 Default category slugs are `adherent`, `bienfaiteur` and `partenaire`. They stay the same whatever the site language, so shortcodes keep working if you translate the category names.
+
+**Film photos**
+
+Each member can have a "Film photo", chosen from the media library and cropped to 3:2. Members without a film photo are left out of the film, unless automatic photos are enabled and one was found. The film height, maximum length and display on phones are set in **Planche Contact → Settings**.
 
 **Styling**
 
 The grid uses the classes `plco-logos`, `plco-logos__list`, `plco-logos__item` and `plco-logos__name`. You can adjust sizes with CSS custom properties on `.plco-logos`: `--plco-logo-max-height`, `--plco-logo-max-width`, `--plco-gap-row`, `--plco-gap-column` and `--plco-max-width`.
 
+The film uses `plco-film`, `plco-film__track`, `plco-film__frame` and `plco-film__name`. Its colours are `--plco-film-bg`, `--plco-film-hole` and `--plco-film-mark`. On phones, set `--plco-film-gutter` on a parent to the side margin of your header so the strip runs from edge to edge.
+
+**For developers**
+
+* `plco_get_member_film_image_url( $post_id, $size )` returns the film photo URL of a member.
+* The `plco_display_modes` filter registers new display modes (mode => render callback).
+* The `plco_member_film_image_url` filter changes the film photo of a member.
+
+== External services ==
+
+This plugin connects to external services only if you enable **Automatic photos** in Planche Contact → Settings. This setting is off by default.
+
+When it is on, the server of your site requests, for each visible member that has a website and no film photo of its own:
+
+* the Piwigo web service of the member website (`ws.php`, method `pwg.categories.getImages`), to get a random photo when the website is a Piwigo gallery;
+* otherwise, the home page of the member website, to read its page image (`og:image`) or first image;
+* then the chosen image file, which is cropped and stored in your uploads folder.
+
+These requests are made once a week (WP-Cron), when a member is saved, and when you click "Refresh photos now". They send no personal data: only the URLs above and a user agent containing the plugin version and your site address. Visitors of your site never connect to member websites; they are served the local copies.
+
+The services are the websites of your own members: their terms and privacy policies are those of each website, which you have listed yourself.
+
 == Installation ==
 
 1. Upload the `planche-contact` folder to `/wp-content/plugins/`, or install the plugin from the Plugins screen.
 2. Activate the plugin.
-3. Go to **Planche Contact** in the admin menu and add your members: name, website, logo and category.
-4. Insert `[planche_contact_logos]` in a page, a post or a Shortcode block.
+3. Go to **Planche Contact** in the admin menu and add your members: name, website, logo, film photo and category.
+4. Insert `[planche_contact]` in a page, a post, a template part or a Shortcode block.
 
 == Frequently Asked Questions ==
 
-= How do I change the order of the logos? =
+= How do I change the order of the members? =
 
 Edit a member and set the "Order" field in the "Attributes" box. Lower numbers come first; members with the same order are sorted by name.
 
@@ -60,16 +94,27 @@ Edit a member and set the "Order" field in the "Attributes" box. Lower numbers c
 
 Edit the member and tick "Hide this member from the public display". The member stays in the admin list, marked "Hidden".
 
+= Why is a member missing from the film? =
+
+The film only shows members with a photo: a film photo chosen in the member page, or an automatic photo when that setting is on.
+
 = What happens to my data if I delete the plugin? =
 
-Your members and categories are kept in the database.
+Your members, categories and stored photos are kept.
 
 == Changelog ==
+
+= 0.2.0 =
+* New film display: `[planche_contact affichage="pellicule"]`.
+* New `[planche_contact]` shortcode with display modes; `[planche_contact_logos]` kept as an alias of the grid.
+* New "Film photo" field and settings page (film height, length, display on phones).
+* Optional automatic photos from member websites (off by default).
+* Fix: the stylesheet now loads in block themes.
 
 = 0.1.0 =
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
 
-= 0.1.0 =
-Initial release.
+= 0.2.0 =
+New film display and settings page. Existing shortcodes keep working.
