@@ -34,16 +34,11 @@ Logo = featured image, order = `menu_order`, name = post title.
 # PHP syntax
 find . -name '*.php' -not -path './dist/*' -print0 | xargs -0 -n1 php -l
 
-# Translations: regenerate the POT after changing strings
-xgettext --language=PHP --from-code=UTF-8 --add-comments=translators: \
-  --keyword=__ --keyword=_e --keyword=esc_html__ --keyword=esc_html_e \
-  --keyword=esc_attr__ --keyword=esc_attr_e --keyword=_x:1,2c --keyword=_ex:1,2c \
-  --keyword=esc_html_x:1,2c --keyword=esc_attr_x:1,2c --keyword=_n:1,2 --keyword=_nx:1,2,4c \
-  --package-name="Planche Contact" --msgid-bugs-address="https://github.com/manubarnum/planche-contact/issues" \
-  -o languages/planche-contact.pot $(git ls-files '*.php')
-msgmerge --update --backup=none languages/planche-contact-fr_FR.po languages/planche-contact.pot
-msgfmt --check -o languages/planche-contact-fr_FR.mo languages/planche-contact-fr_FR.po
+# Translations: after changing any string (POT + merge into .po + compile .mo)
+bin/i18n.sh
 ```
+
+`bin/i18n.sh` needs GNU gettext only (no WP-CLI). It also extracts the plugin header strings (Plugin Name, Description). After running it, translate any new empty `msgstr` in `languages/planche-contact-fr_FR.po` and run it again to rebuild the `.mo`. Only files tracked by git are scanned, so `git add` new PHP files first.
 
 ## Release zip
 
@@ -65,3 +60,4 @@ unzip -l dist/planche-contact-X.Y.Z.zip   # must not contain CLAUDE.md, .git*, d
 - `includes/shortcode.php` — `[planche_contact_logos]` rendering.
 - `assets/css/planche-contact.css` — front-end grid styles (enqueued only when the shortcode renders).
 - `languages/` — POT + bundled translations.
+- `bin/` — dev scripts (excluded from the zip).
