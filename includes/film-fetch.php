@@ -5,8 +5,9 @@
  * For members with a website and no chosen film photo, a photo is looked up,
  * in this order:
  *  1. a random photo from the Piwigo gallery API (ws.php) of the website;
- *  2. the og:image of the home page (generic images excluded);
- *  3. the first jpg/webp/png <img> of the home page (Coppermine thumbnails
+ *  2. the cover of a random public album of a Lychee gallery (api/v2);
+ *  3. the og:image of the home page (generic images excluded);
+ *  4. the first jpg/webp/png <img> of the home page (Coppermine thumbnails
  *     replaced by their larger versions; a bare JavaScript or meta refresh
  *     redirection is followed once).
  *
@@ -112,6 +113,86 @@ function plco_fetch_from_piwigo( $site ) {
 		return (string) $img['derivatives']['medium']['url'];
 	}
 	return ! empty( $img['element_url'] ) ? (string) $img['element_url'] : null;
+}
+
+/**
+ * Cover of a random public album of a Lychee gallery (version 6 or later).
+ *
+ * Lychee's API needs a session: the home page is read first for its cookies
+ * and XSRF token, then the public albums are listed (api/v2/Albums).
+ *
+ * @param string $site Website URL.
+ * @return string[] Image URLs to try, best first (empty when not a Lychee).
+ */
+function plco_fetch_from_lychee( $site ) {
+	$args = array(
+		'timeout'             => 10,
+		'redirection'         => 3,
+		'user-agent'          => plco_fetch_user_agent(),
+		'limit_response_size' => 2 * MB_IN_BYTES,
+	);
+
+	$home = wp_safe_remote_get( $site, $args );
+	if ( is_wp_error( $home ) || 200 !== (int) wp_remote_retrieve_response_code( $home )
+		|| ! preg_match( '/<meta[^>]+name=["\']generator["\'][^>]+content=["\']Lychee\s*v?(\d+)/i', wp_remote_retrieve_body( $home ), $m )
+		|| (int) $m[1] < 6 ) {
+		return array();
+	}
+
+	// The gallery may live in a subfolder reached by redirection (/public/).
+	$base = $site;
+	if ( isset( $home['http_response'] ) && is_object( $home['http_response'] ) && method_exists( $home['http_response'], 'get_response_object' ) ) {
+		$base = (string) $home['http_response']->get_response_object()->url;
+	}
+
+	$cookies = wp_remote_retrieve_cookies( $home );
+	$xsrf    = '';
+	foreach ( $cookies as $cookie ) {
+		if ( 'XSRF-TOKEN' === $cookie->name ) {
+			$xsrf = rawurldecode( $cookie->value );
+		}
+	}
+
+	$albums = wp_safe_remote_get(
+		trailingslashit( $base ) . 'api/v2/Albums',
+		array_merge(
+			$args,
+			array(
+				'cookies' => $cookies,
+				'headers' => array(
+					'Accept'       => 'application/json',
+					'Content-Type' => 'application/json',
+					'X-XSRF-TOKEN' => $xsrf,
+				),
+			)
+		)
+	);
+	if ( is_wp_error( $albums ) || 200 !== (int) wp_remote_retrieve_response_code( $albums ) ) {
+		return array();
+	}
+
+	$data   = json_decode( wp_remote_retrieve_body( $albums ), true );
+	$thumbs = array();
+	foreach ( array( 'albums', 'pinned_albums' ) as $key ) {
+		if ( empty( $data[ $key ] ) || ! is_array( $data[ $key ] ) ) {
+			continue;
+		}
+		foreach ( $data[ $key ] as $album ) {
+			if ( ! empty( $album['thumb']['thumb'] ) && is_string( $album['thumb']['thumb'] ) ) {
+				$thumbs[] = $album['thumb']['thumb'];
+			}
+		}
+	}
+	if ( ! $thumbs ) {
+		return array();
+	}
+
+	// The album cover is a small variant: larger ones first.
+	$src = WP_Http::make_absolute_url( $thumbs[ wp_rand( 0, count( $thumbs ) - 1 ) ], $base );
+	if ( preg_match( '#^(.*/uploads/)(?:thumb2x|thumb|small2x|small)(/.+)$#', $src, $v ) ) {
+		return array( $v[1] . 'medium' . $v[2], $v[1] . 'small2x' . $v[2], $v[1] . 'small' . $v[2] );
+	}
+	return array( $src );
 }
 
 /**
@@ -294,7 +375,7 @@ function plco_fetch_forget( $post_id ) {
  * Updates a member's automatic photo. On failure, the previous photo is kept.
  *
  * @param int $post_id Member ID.
- * @return string Status: piwigo, page, failed, manual (has a chosen photo) or skipped.
+ * @return string Status: piwigo, lychee, page, failed, manual (has a chosen photo) or skipped.
  */
 function plco_fetch_refresh_member( $post_id ) {
 	$post_id = absint( $post_id );
@@ -315,6 +396,10 @@ function plco_fetch_refresh_member( $post_id ) {
 	$source     = 'piwigo';
 	$piwigo     = plco_fetch_from_piwigo( $site );
 	$candidates = $piwigo ? array( $piwigo ) : array();
+	if ( ! $candidates ) {
+		$source     = 'lychee';
+		$candidates = plco_fetch_from_lychee( $site );
+	}
 	if ( ! $candidates ) {
 		$source     = 'page';
 		$candidates = plco_fetch_from_html( $site );
@@ -601,7 +686,10 @@ function plco_fetch_handle_refresh() {
 	check_admin_referer( 'plco_film_refresh' );
 
 	$count   = plco_fetch_refresh_all();
-	$updated = ( isset( $count['piwigo'] ) ? $count['piwigo'] : 0 ) + ( isset( $count['page'] ) ? $count['page'] : 0 );
+	$updated = 0;
+	foreach ( array( 'piwigo', 'lychee', 'page' ) as $source ) {
+		$updated += isset( $count[ $source ] ) ? $count[ $source ] : 0;
+	}
 
 	wp_safe_redirect(
 		add_query_arg(

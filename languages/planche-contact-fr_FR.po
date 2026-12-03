@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Planche Contact 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-03 20:20+0100\n"
+"POT-Creation-Date: 2026-12-03 20:25+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -124,36 +124,36 @@ msgid "Member websites"
 msgstr "Sites des adhérents"
 
 #. translators: %d: HTTP status code.
-#: includes/film-fetch.php:79 includes/film-fetch.php:221
+#: includes/film-fetch.php:80 includes/film-fetch.php:302
 #, php-format
 msgid "HTTP error %d"
 msgstr "Erreur HTTP %d"
 
-#: includes/film-fetch.php:244
+#: includes/film-fetch.php:325
 msgid "Image too small."
 msgstr "Image trop petite."
 
-#: includes/film-fetch.php:253
+#: includes/film-fetch.php:334
 msgid "The photo could not be saved."
 msgstr "La photo n’a pas pu être enregistrée."
 
-#: includes/film-fetch.php:324
+#: includes/film-fetch.php:409
 msgid "No photo found on the website."
 msgstr "Aucune photo trouvée sur le site."
 
 #. translators: %s: date.
-#: includes/film-fetch.php:539
+#: includes/film-fetch.php:624
 #, php-format
 msgid "Automatic photo, fetched on %s from the member website."
 msgstr "Photo automatique, récupérée le %s sur le site du membre."
 
 #. translators: %s: error message.
-#: includes/film-fetch.php:547
+#: includes/film-fetch.php:632
 #, php-format
 msgid "No automatic photo: %s"
 msgstr "Pas de photo automatique : %s"
 
-#: includes/film-fetch.php:552
+#: includes/film-fetch.php:637
 msgid ""
 "An automatic photo will be fetched from the website when the member is saved."
 msgstr ""
@@ -161,16 +161,16 @@ msgstr ""
 "membre."
 
 #. translators: 1: number of updated photos, 2: number of failures.
-#: includes/film-fetch.php:575
+#: includes/film-fetch.php:660
 #, php-format
 msgid "Photos refreshed: %1$d updated, %2$d failed."
 msgstr "Photos rafraîchies : %1$d mises à jour, %2$d échecs."
 
-#: includes/film-fetch.php:583 includes/settings.php:164
+#: includes/film-fetch.php:668 includes/settings.php:164
 msgid "Automatic photos"
 msgstr "Photos automatiques"
 
-#: includes/film-fetch.php:584
+#: includes/film-fetch.php:669
 msgid ""
 "Photos are refreshed once a week. You can also refresh them now; this can "
 "take a minute."
@@ -178,11 +178,11 @@ msgstr ""
 "Les photos sont rafraîchies une fois par semaine. Vous pouvez aussi les "
 "rafraîchir maintenant ; cela peut prendre une minute."
 
-#: includes/film-fetch.php:588
+#: includes/film-fetch.php:673
 msgid "Refresh photos now"
 msgstr "Rafraîchir les photos maintenant"
 
-#: includes/film-fetch.php:599
+#: includes/film-fetch.php:684
 msgid "Sorry, you are not allowed to do that."
 msgstr "Désolé, vous n’avez pas l’autorisation de faire cela."
 
@@ -371,11 +371,12 @@ msgstr ""
 #: includes/settings.php:170
 msgid ""
 "Off by default. When on, this server contacts each member website once a "
-"week (a random photo from a Piwigo gallery, otherwise the page image of the "
-"home page). Photos are cropped and stored on this site: visitors never "
-"connect to member websites."
+"week (a random photo from a Piwigo or Lychee gallery, otherwise the page "
+"image of the home page). Photos are cropped and stored on this site: "
+"visitors never connect to member websites."
 msgstr ""
 "Désactivé par défaut. Une fois activé, ce serveur contacte le site de chaque "
-"membre une fois par semaine (une photo au hasard d’une galerie Piwigo, sinon "
-"l’image de la page d’accueil). Les photos sont recadrées et enregistrées sur "
-"ce site : les visiteurs ne se connectent jamais aux sites des membres."
+"membre une fois par semaine (une photo au hasard d’une galerie Piwigo ou "
+"Lychee, sinon l’image de la page d’accueil). Les photos sont recadrées et "
+"enregistrées sur ce site : les visiteurs ne se connectent jamais aux sites "
+"des membres."

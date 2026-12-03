@@ -167,7 +167,7 @@ function plco_render_settings_page() {
 							<input id="plco_auto_fetch" name="plco_settings[auto_fetch]" type="checkbox" value="1" <?php checked( $s['auto_fetch'] ); ?>>
 							<?php esc_html_e( 'Fetch a photo from the website of members who have no film photo', 'planche-contact' ); ?>
 						</label>
-						<p class="description"><?php esc_html_e( 'Off by default. When on, this server contacts each member website once a week (a random photo from a Piwigo gallery, otherwise the page image of the home page). Photos are cropped and stored on this site: visitors never connect to member websites.', 'planche-contact' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Off by default. When on, this server contacts each member website once a week (a random photo from a Piwigo or Lychee gallery, otherwise the page image of the home page). Photos are cropped and stored on this site: visitors never connect to member websites.', 'planche-contact' ); ?></p>
 					</td>
 				</tr>
 			</table>

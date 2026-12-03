@@ -70,6 +70,7 @@ This plugin connects to external services only if you enable **Automatic photos*
 When it is on, the server of your site requests, for each visible member that has a website and no film photo of its own:
 
 * the Piwigo web service of the member website (`ws.php`, method `pwg.categories.getImages`), to get a random photo when the website is a Piwigo gallery;
+* otherwise, when the website is a Lychee gallery (version 6 or later), its home page (for a session cookie) and its public albums list (`api/v2/Albums`), to get the cover of a random album;
 * otherwise, the home page of the member website, to read its page image (`og:image`) or first image (a page that only redirects in JavaScript is followed once; for a Coppermine gallery, the larger version of a thumbnail is requested);
 * then the chosen image file, which is cropped and stored in your uploads folder.
 
