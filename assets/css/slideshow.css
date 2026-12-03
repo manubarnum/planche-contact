@@ -93,6 +93,7 @@
 	text-decoration: underline;
 }
 
+/* Optional buttons (setting "Buttons"). */
 .plco-slideshow__controls {
 	display: flex;
 	justify-content: center;
@@ -132,6 +133,7 @@
 	display: inline;
 }
 
+/* Reduced motion: slides change without fading. */
 @media (prefers-reduced-motion: reduce) {
 	.plco-slideshow__slide,
 	.plco-slideshow__slide.is-active {

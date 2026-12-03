@@ -23,7 +23,7 @@ Planche Contact gives associations, clubs and small organizations a simple place
 * Three display modes, each with its settings:
     * **Grid**: a grid of logos (size, spacing, alignment). Members without a logo are shown by name.
     * **Film**: a strip of negative scrolling through member photos, paused on hover, swiped with the finger on phones. Pure CSS, no JavaScript on the front end.
-    * **Slideshow**: one member at a time with a fade, previous / pause / next buttons, made for a column or a sidebar (width, format, duration, names).
+    * **Slideshow**: one member at a time, fading to the next by itself, made for a column or a sidebar (width, format, duration, names, optional buttons). Pauses on hover.
 * Optional automatic photos for the film, fetched from member websites by the server for the categories you choose (off by default, see "External services"). Partners keep their logo.
 * Links open in a new tab. No single page per member, no tracking.
 * Translation ready. French translation included.
@@ -60,7 +60,7 @@ Each slide shows the member's film photo, otherwise its logo, otherwise an autom
 
 **Settings**
 
-**Planche Contact → Settings** holds the grid (logo height and width, spacing, alignment), film (height, length, display on phones), slideshow (width, format, duration, names) and automatic photos (on/off, categories) settings. If the SPIPHOTO Site plugin was used before, its filmstrip settings are imported once.
+**Planche Contact → Settings** holds the grid (logo height and width, spacing, alignment), film (height, length, display on phones), slideshow (width, format, duration, names, buttons) and automatic photos (on/off, categories) settings. If the SPIPHOTO Site plugin was used before, its filmstrip settings are imported once.
 
 **Styling**
 
@@ -68,7 +68,7 @@ The grid uses the classes `plco-logos`, `plco-logos__list`, `plco-logos__item` a
 
 The film uses `plco-film`, `plco-film__track`, `plco-film__frame` and `plco-film__name`. Its colours are `--plco-film-bg`, `--plco-film-hole` and `--plco-film-mark`. On phones, set `--plco-film-gutter` on a parent to the side margin of your header so the strip runs from edge to edge.
 
-The slideshow uses `plco-slideshow`, `plco-slideshow__slide`, `plco-slideshow__media` and `plco-slideshow__name`. Its backgrounds are `--plco-slideshow-bg` and `--plco-slideshow-logo-bg`.
+The slideshow uses `plco-slideshow`, `plco-slideshow__slide`, `plco-slideshow__media`, `plco-slideshow__name` and `plco-slideshow__controls`. Its backgrounds are `--plco-slideshow-bg` and `--plco-slideshow-logo-bg`.
 
 **For developers**
 
@@ -123,7 +123,7 @@ Your members, categories and stored photos are kept.
 == Changelog ==
 
 = 0.3.0 =
-* New slideshow display: `[planche_contact affichage="diaporama"]`, for a column or a sidebar.
+* New automatic slideshow display: `[planche_contact affichage="diaporama"]`, for a column or a sidebar, with optional previous / pause / next buttons.
 * Grid settings: logo height and width, spacing, alignment.
 * Automatic photos limited to chosen categories (by default all but "Partner"), stored at 480×320.
 * Film settings of the SPIPHOTO Site plugin imported once.

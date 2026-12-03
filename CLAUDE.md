@@ -14,7 +14,7 @@ WordPress plugin "Planche Contact – Member & Partner Showcase". Public repo, G
 | Meta: hidden flag | `_plco_hidden` (`1` = hidden; absent = visible) |
 | Meta: film photo | `_plco_film_image` (attachment ID) |
 | Meta: automatic photo state | `_plco_film_auto` (array: file, source, origin, site, fetched_at / error) |
-| Option | `plco_settings` (grid_logo_height, grid_logo_width, grid_gap, grid_align, film_height, film_length, film_mobile, slideshow_width, slideshow_ratio, slideshow_duration, slideshow_names, auto_fetch, fetch_categories) |
+| Option | `plco_settings` (grid_logo_height, grid_logo_width, grid_gap, grid_align, film_height, film_length, film_mobile, slideshow_width, slideshow_ratio, slideshow_duration, slideshow_names, slideshow_controls, auto_fetch, fetch_categories) |
 | Image size | `plco-film` (480×320 cropped) |
 | Cron hooks | `plco_film_refresh` (weekly), `plco_film_refresh_one` |
 | Public API | `plco_get_member_film_image_url()`, filters `plco_display_modes`, `plco_member_film_image_url` |

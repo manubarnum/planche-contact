@@ -88,6 +88,7 @@ function plco_sanitize_settings( $input ) {
 		'slideshow_ratio'    => '3/2',
 		'slideshow_duration' => 5,
 		'slideshow_names'    => true,
+		'slideshow_controls' => false,
 		'auto_fetch'       => false,
 		'fetch_categories' => null,
 	);
@@ -109,6 +110,7 @@ function plco_sanitize_settings( $input ) {
 		'slideshow_ratio'    => array_key_exists( (string) $input['slideshow_ratio'], plco_slideshow_ratio_choices() ) ? (string) $input['slideshow_ratio'] : '3/2',
 		'slideshow_duration' => max( 2, min( 15, absint( $input['slideshow_duration'] ) ) ),
 		'slideshow_names'    => ! empty( $input['slideshow_names'] ),
+		'slideshow_controls' => ! empty( $input['slideshow_controls'] ),
 		'auto_fetch'       => ! empty( $input['auto_fetch'] ),
 		'fetch_categories' => $categories,
 	);
@@ -316,12 +318,12 @@ function plco_render_settings_page() {
 			</table>
 
 			<h2><?php esc_html_e( 'Slideshow display', 'planche-contact' ); ?></h2>
-			<p><?php esc_html_e( 'One member at a time, fading to the next, with previous, pause and next buttons. Made for a column or a sidebar. Use it with [planche_contact affichage="diaporama"]. Each member shows its film photo, otherwise its logo, otherwise an automatic photo, otherwise its name.', 'planche-contact' ); ?></p>
+			<p><?php esc_html_e( 'One member at a time, fading to the next by itself, with optional buttons. Made for a column or a sidebar. Use it with [planche_contact affichage="diaporama"]. Each member shows its film photo, otherwise its logo, otherwise an automatic photo, otherwise its name.', 'planche-contact' ); ?></p>
 			<table class="form-table" role="presentation">
 				<?php
 				plco_settings_number_row( 'slideshow_width', __( 'Maximum width', 'planche-contact' ), $s['slideshow_width'], 160, 800, __( 'From 160 to 800px. The slideshow gets narrower in a narrow column.', 'planche-contact' ) );
 				plco_settings_select_row( 'slideshow_ratio', __( 'Format', 'planche-contact' ), $s['slideshow_ratio'], plco_slideshow_ratio_choices() );
-				plco_settings_number_row( 'slideshow_duration', __( 'Duration of a slide', 'planche-contact' ), $s['slideshow_duration'], 2, 15, __( 'From 2 to 15 seconds. The slideshow pauses on hover and does not play by itself for visitors who prefer reduced motion.', 'planche-contact' ), __( 's', 'planche-contact' ) );
+				plco_settings_number_row( 'slideshow_duration', __( 'Duration of a slide', 'planche-contact' ), $s['slideshow_duration'], 2, 15, __( 'From 2 to 15 seconds. The slideshow pauses on hover; for visitors who prefer reduced motion, slides change without fading.', 'planche-contact' ), __( 's', 'planche-contact' ) );
 				?>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Names', 'planche-contact' ); ?></th>
@@ -330,6 +332,16 @@ function plco_render_settings_page() {
 						<label for="plco_slideshow_names">
 							<input id="plco_slideshow_names" name="plco_settings[slideshow_names]" type="checkbox" value="1" <?php checked( $s['slideshow_names'] ); ?>>
 							<?php esc_html_e( 'Show the member name under each slide', 'planche-contact' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Buttons', 'planche-contact' ); ?></th>
+					<td>
+						<input type="hidden" name="plco_settings[slideshow_controls]" value="0">
+						<label for="plco_slideshow_controls">
+							<input id="plco_slideshow_controls" name="plco_settings[slideshow_controls]" type="checkbox" value="1" <?php checked( $s['slideshow_controls'] ); ?>>
+							<?php esc_html_e( 'Show previous, pause and next buttons under the slideshow', 'planche-contact' ); ?>
 						</label>
 					</td>
 				</tr>

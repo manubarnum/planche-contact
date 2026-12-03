@@ -2,9 +2,11 @@
 /**
  * Slideshow display ([planche_contact affichage="diaporama"]).
  *
- * One member at a time, fading to the next, with previous / pause / next
- * buttons. Each member shows, in this order: its film photo, its logo, an
- * automatic photo (members without a logo only), its name.
+ * One member at a time, fading to the next by itself. It pauses on hover and
+ * while a link has the keyboard focus. Previous / pause / next buttons are an
+ * option (off by default). Each member shows,
+ * in this order: its film photo, its logo, an automatic photo (members without
+ * a logo only), its name.
  *
  * @package PlancheContact
  */
@@ -121,8 +123,9 @@ function plco_render_slideshow( $members, $args ) {
 		);
 	}
 
+	// Optional buttons (setting), shown by the script.
 	$controls = '';
-	if ( $total > 1 ) {
+	if ( $s['slideshow_controls'] && $total > 1 ) {
 		$controls = sprintf(
 			'<div class="plco-slideshow__controls" hidden>'
 			. '<button type="button" class="plco-slideshow__prev" aria-label="%1$s"><span aria-hidden="true">&#8249;</span></button>'
@@ -141,7 +144,7 @@ function plco_render_slideshow( $members, $args ) {
 	$label   = '' !== $title ? $title : __( 'Members', 'planche-contact' );
 
 	return sprintf(
-		'<section class="plco-slideshow" aria-roledescription="%1$s" aria-label="%2$s" data-duration="%3$d" style="--plco-slideshow-max:%4$dpx;--plco-slideshow-ratio:%5$s">%6$s<div class="plco-slideshow__viewport" aria-live="off">%7$s</div>%8$s</section>',
+		'<section class="plco-slideshow" aria-roledescription="%1$s" aria-label="%2$s" data-duration="%3$d" style="--plco-slideshow-max:%4$dpx;--plco-slideshow-ratio:%5$s">%6$s<div class="plco-slideshow__viewport"%8$s>%7$s</div>%9$s</section>',
 		esc_attr__( 'carousel', 'planche-contact' ),
 		esc_attr( $label ),
 		$s['slideshow_duration'] * 1000,
@@ -149,6 +152,7 @@ function plco_render_slideshow( $members, $args ) {
 		esc_attr( $s['slideshow_ratio'] ),
 		$heading,
 		$slides,
+		'' !== $controls ? ' aria-live="off"' : '',
 		$controls
 	);
 }
