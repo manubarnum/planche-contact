@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function plco_register_assets() {
 	wp_register_style( 'planche-contact', PLCO_URL . 'assets/css/planche-contact.css', array(), PLCO_VERSION );
+	wp_register_style( 'planche-contact-film', PLCO_URL . 'assets/css/film.css', array(), PLCO_VERSION );
 }
 add_action( 'init', 'plco_register_assets' );
 
@@ -71,6 +72,7 @@ function plco_display_modes() {
 		'plco_display_modes',
 		array(
 			'grid' => 'plco_render_grid',
+			'film' => 'plco_render_film',
 		)
 	);
 }
@@ -157,6 +159,115 @@ function plco_render_grid( $members, $args ) {
 		. $heading
 		. '<ul class="plco-logos__list">' . $items . '</ul>'
 		. '</section>';
+}
+
+/**
+ * URL of a member's film photo, or an empty string.
+ *
+ * Public API (also meant for other plugins and apps): the photo chosen in the
+ * member's "Film photo" field, otherwise the one provided by the
+ * `plco_member_film_image_url` filter (automatic photos).
+ *
+ * @param int    $post_id Member ID.
+ * @param string $size    Image size for a media library photo.
+ * @return string
+ */
+function plco_get_member_film_image_url( $post_id, $size = 'medium' ) {
+	$url     = '';
+	$film_id = (int) get_post_meta( $post_id, '_plco_film_image', true );
+	if ( $film_id ) {
+		$url = (string) wp_get_attachment_image_url( $film_id, $size );
+	}
+
+	/**
+	 * Filters the film photo URL of a member.
+	 *
+	 * @param string $url     Photo URL ('' when the member has no chosen photo).
+	 * @param int    $post_id Member ID.
+	 */
+	return (string) apply_filters( 'plco_member_film_image_url', $url, (int) $post_id );
+}
+
+/**
+ * Film strip: member photos scrolling in a strip of negative.
+ * Members without a film photo are left out.
+ *
+ * @param WP_Post[] $members Members to display.
+ * @param array     $args    `title`: accessible name of the strip.
+ * @return string
+ */
+function plco_render_film( $members, $args ) {
+	$items = array();
+	foreach ( $members as $member ) {
+		$img = plco_get_member_film_image_url( $member->ID );
+		if ( '' === $img ) {
+			continue;
+		}
+		$items[] = array(
+			'url'  => (string) get_post_meta( $member->ID, '_plco_url', true ),
+			'img'  => $img,
+			'name' => wp_strip_all_tags( get_the_title( $member ) ),
+		);
+	}
+
+	if ( ! $items ) {
+		return '';
+	}
+
+	wp_enqueue_style( 'planche-contact-film' );
+
+	$s     = plco_get_settings();
+	$frame = plco_film_frame( $s['film_height'] );
+
+	// Under 900px, the strip only shows with this class.
+	$mobile = 'everywhere' === $s['film_mobile'] || ( 'front' === $s['film_mobile'] && is_front_page() );
+
+	// Two passes: the second one, hidden from assistive technologies, makes
+	// the loop seamless (scrolls by -50%).
+	$html = '';
+	foreach ( array( false, true ) as $clone ) {
+		foreach ( $items as $item ) {
+			$inner = sprintf(
+				'<img src="%1$s" alt="" width="%2$d" height="%3$d" loading="lazy" decoding="async"><span class="plco-film__name">%4$s</span>',
+				esc_url( $item['img'] ),
+				$frame['w'],
+				$frame['h'],
+				esc_html( $item['name'] )
+			);
+
+			if ( '' !== $item['url'] ) {
+				$label = sprintf(
+					/* translators: %s: member name. */
+					__( '%s (website, opens in a new tab)', 'planche-contact' ),
+					$item['name']
+				);
+				$inner = sprintf(
+					'<a href="%1$s" target="_blank" rel="noopener"%2$s>%3$s</a>',
+					esc_url( $item['url'] ),
+					$clone ? ' tabindex="-1"' : ' aria-label="' . esc_attr( $label ) . '"',
+					$inner
+				);
+			} else {
+				$inner = '<span class="plco-film__still">' . $inner . '</span>';
+			}
+
+			$html .= '<li class="plco-film__frame"' . ( $clone ? ' aria-hidden="true"' : '' ) . '>' . $inner . '</li>';
+		}
+	}
+
+	$label = '' !== $args['title'] ? $args['title'] : __( 'Member websites', 'planche-contact' );
+
+	return sprintf(
+		'<nav class="plco-film%1$s" aria-label="%2$s" style="--plco-film-duration:%3$ds;--plco-film-max:%4$dpx;--plco-film-frame-w:%5$dpx;--plco-film-frame-h:%6$dpx"><ul class="plco-film__track">%7$s</ul></nav>',
+		$mobile ? ' plco-film--mobile' : '',
+		esc_attr( $label ),
+		// Constant speed: 22px per second.
+		(int) max( 1, round( count( $items ) * $frame['step'] / 22 ) ),
+		(int) $s['film_length'],
+		(int) $frame['w'],
+		(int) $frame['h'],
+		$html
+	);
 }
 
 /**
