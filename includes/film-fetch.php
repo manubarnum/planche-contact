@@ -12,7 +12,7 @@
  *     replaced by their larger versions; a bare JavaScript or meta refresh
  *     redirection is followed once).
  *
- * The photo is downloaded by this server, cropped to 240×160 and stored in
+ * The photo is downloaded by this server, cropped to 480×320 and stored in
  * uploads/planche-contact/: visitors never connect to member websites.
  * Refreshed weekly by WP-Cron, when a member is saved, and on demand from the
  * settings page. Nothing runs while the setting is off. Automatic photos are
@@ -285,7 +285,7 @@ function plco_fetch_from_html( $site, $depth = 0 ) {
 }
 
 /**
- * Downloads an image, crops it to 240×160 and stores it.
+ * Downloads an image, crops it to 480×320 and stores it.
  *
  * @param string $src     Image URL.
  * @param int    $post_id Member ID.
@@ -340,7 +340,7 @@ function plco_fetch_store( $src, $post_id ) {
 	}
 
 	$editor->set_quality( 75 );
-	$editor->resize( 240, 160, true );
+	$editor->resize( 480, 320, true );
 
 	$storage = plco_fetch_storage();
 	wp_mkdir_p( $storage['dir'] );
