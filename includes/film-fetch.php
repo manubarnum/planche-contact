@@ -155,19 +155,28 @@ function plco_fetch_from_html( $site, $depth = 0 ) {
 		$candidates = array_merge( $candidates, $m[1] );
 	}
 
+	$urls = array();
 	foreach ( $candidates as $src ) {
 		$src = html_entity_decode( $src, ENT_QUOTES );
-		// Generic images (Lychee: dist/cat.webp), logos and icons.
-		if ( preg_match( '#(^|/)dist/|logo|icon|avatar|favicon#i', $src ) ) {
+		// Generic images (Lychee: dist/cat.webp), logos, icons and badges.
+		if ( preg_match( '#(^|/)dist/|logo|icon|avatar|favicon|badge|button|licensebuttons|88x31#i', $src ) ) {
 			continue;
 		}
 		$src = WP_Http::make_absolute_url( $src, $base );
 
 		// Coppermine: thumb_x.jpg -> normal_x.jpg (intermediate), x.jpg (original).
 		if ( preg_match( '#^(.*/)thumb_([^/?]+)$#', $src, $t ) ) {
-			return array( $t[1] . 'normal_' . $t[2], $t[1] . $t[2], $src );
+			array_push( $urls, $t[1] . 'normal_' . $t[2], $t[1] . $t[2], $src );
+		} else {
+			$urls[] = $src;
 		}
-		return array( $src );
+		// A few images are enough: too small ones are skipped when stored.
+		if ( count( $urls ) >= 6 ) {
+			break;
+		}
+	}
+	if ( $urls ) {
+		return array_values( array_unique( $urls ) );
 	}
 
 	// No image: follow a JavaScript or meta refresh redirection, once.
@@ -228,14 +237,30 @@ function plco_fetch_store( $src, $post_id ) {
 		return $editor;
 	}
 
+	// Badges, buttons and spacers are not photos.
+	$size = $editor->get_size();
+	if ( empty( $size['width'] ) || empty( $size['height'] ) || $size['width'] < 120 || $size['height'] < 80 ) {
+		wp_delete_file( $tmp );
+		return new WP_Error( 'plco_small', __( 'Image too small.', 'planche-contact' ) );
+	}
+
 	$editor->set_quality( 75 );
 	$editor->resize( 240, 160, true );
 
 	$storage = plco_fetch_storage();
 	wp_mkdir_p( $storage['dir'] );
-	$mime  = $editor->supports_mime_type( 'image/webp' ) ? 'image/webp' : 'image/jpeg';
-	$file  = $storage['dir'] . '/' . absint( $post_id ) . ( 'image/webp' === $mime ? '.webp' : '.jpg' );
-	$saved = $editor->save( $file, $mime );
+	$base  = $storage['dir'] . '/' . absint( $post_id );
+	$saved = new WP_Error( 'plco_save', __( 'The photo could not be saved.', 'planche-contact' ) );
+	if ( $editor->supports_mime_type( 'image/webp' ) ) {
+		$saved = $editor->save( $base . '.webp', 'image/webp' );
+	}
+	// WebP can fail (palette PNG with GD): JPEG instead.
+	if ( is_wp_error( $saved ) || empty( $saved['path'] ) || ! filesize( $saved['path'] ) ) {
+		$saved = $editor->save( $base . '.jpg', 'image/jpeg' );
+		if ( file_exists( $base . '.webp' ) ) {
+			wp_delete_file( $base . '.webp' );
+		}
+	}
 	wp_delete_file( $tmp );
 
 	return is_wp_error( $saved ) ? $saved : $saved['path'];

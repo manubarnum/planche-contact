@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Planche Contact 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-03 20:19+0100\n"
+"POT-Creation-Date: 2026-12-03 20:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -116,53 +116,61 @@ msgid "Member websites"
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: includes/film-fetch.php:79 includes/film-fetch.php:212
+#: includes/film-fetch.php:79 includes/film-fetch.php:221
 #, php-format
 msgid "HTTP error %d"
 msgstr ""
 
-#: includes/film-fetch.php:299
+#: includes/film-fetch.php:244
+msgid "Image too small."
+msgstr ""
+
+#: includes/film-fetch.php:253
+msgid "The photo could not be saved."
+msgstr ""
+
+#: includes/film-fetch.php:324
 msgid "No photo found on the website."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/film-fetch.php:514
+#: includes/film-fetch.php:539
 #, php-format
 msgid "Automatic photo, fetched on %s from the member website."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/film-fetch.php:522
+#: includes/film-fetch.php:547
 #, php-format
 msgid "No automatic photo: %s"
 msgstr ""
 
-#: includes/film-fetch.php:527
+#: includes/film-fetch.php:552
 msgid ""
 "An automatic photo will be fetched from the website when the member is saved."
 msgstr ""
 
 #. translators: 1: number of updated photos, 2: number of failures.
-#: includes/film-fetch.php:550
+#: includes/film-fetch.php:575
 #, php-format
 msgid "Photos refreshed: %1$d updated, %2$d failed."
 msgstr ""
 
-#: includes/film-fetch.php:558 includes/settings.php:164
+#: includes/film-fetch.php:583 includes/settings.php:164
 msgid "Automatic photos"
 msgstr ""
 
-#: includes/film-fetch.php:559
+#: includes/film-fetch.php:584
 msgid ""
 "Photos are refreshed once a week. You can also refresh them now; this can "
 "take a minute."
 msgstr ""
 
-#: includes/film-fetch.php:563
+#: includes/film-fetch.php:588
 msgid "Refresh photos now"
 msgstr ""
 
-#: includes/film-fetch.php:574
+#: includes/film-fetch.php:599
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
