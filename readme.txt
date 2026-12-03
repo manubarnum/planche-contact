@@ -4,7 +4,7 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ Your members, categories and stored photos are kept.
 
 == Changelog ==
 
+= 0.3.1 =
+* Fix: hidden members could still be listed when another plugin rewrites queries (for example during REST API requests). They are now also left out after the query.
+
 = 0.3.0 =
 * New automatic slideshow display: `[planche_contact affichage="diaporama"]`, for a column or a sidebar, with optional previous / pause / next buttons.
 * Grid settings: logo height and width, spacing, alignment.
@@ -139,6 +142,9 @@ Your members, categories and stored photos are kept.
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
+
+= 0.3.1 =
+Hidden members stay hidden even when another plugin rewrites queries.
 
 = 0.3.0 =
 New slideshow display and grid settings. Automatic photos are no longer fetched for partners.
