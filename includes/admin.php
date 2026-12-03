@@ -64,8 +64,54 @@ function plco_render_meta_box( $post ) {
 		</label>
 	</p>
 	<p class="description"><?php esc_html_e( 'Display order: use the "Order" field of the "Attributes" box (lowest first, then by name).', 'planche-contact' ); ?></p>
+
 	<?php
+	$film_id  = (int) get_post_meta( $post->ID, '_plco_film_image', true );
+	$film_img = $film_id ? wp_get_attachment_image( $film_id, 'thumbnail' ) : '';
+	?>
+	<hr>
+	<p><strong><?php esc_html_e( 'Film photo', 'planche-contact' ); ?></strong></p>
+	<div class="plco-film-field">
+		<input type="hidden" id="plco_film_image" name="plco_film_image" value="<?php echo esc_attr( $film_img ? $film_id : '' ); ?>">
+		<div class="plco-film-field__preview"><?php echo wp_kses_post( $film_img ); ?></div>
+		<p>
+			<button type="button" class="button plco-film-field__choose"><?php esc_html_e( 'Choose a photo', 'planche-contact' ); ?></button>
+			<button type="button" class="button-link plco-film-field__remove"<?php echo $film_img ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove photo', 'planche-contact' ); ?></button>
+		</p>
+	</div>
+	<p class="description"><?php esc_html_e( 'Photo shown in the film display (cropped to 3:2). Separate from the logo.', 'planche-contact' ); ?></p>
+	<?php
+	/**
+	 * Fires at the end of the film photo section of the member meta box.
+	 *
+	 * @param WP_Post $post Current member.
+	 */
+	do_action( 'plco_film_meta_box', $post );
 }
+
+/**
+ * Loads the media library and the photo picker script on the member edit screen.
+ *
+ * @param string $hook_suffix Current admin page.
+ */
+function plco_admin_enqueue( $hook_suffix ) {
+	$screen = get_current_screen();
+	if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) || ! $screen || 'plco_member' !== $screen->post_type ) {
+		return;
+	}
+
+	wp_enqueue_media();
+	wp_enqueue_script( 'plco-admin-media', PLCO_URL . 'assets/js/admin-media.js', array( 'jquery' ), PLCO_VERSION, true );
+	wp_localize_script(
+		'plco-admin-media',
+		'plcoMedia',
+		array(
+			'title'  => __( 'Film photo', 'planche-contact' ),
+			'button' => __( 'Use this photo', 'planche-contact' ),
+		)
+	);
+}
+add_action( 'admin_enqueue_scripts', 'plco_admin_enqueue' );
 
 /**
  * Saves the meta box fields.
@@ -94,6 +140,13 @@ function plco_save_member( $post_id ) {
 		update_post_meta( $post_id, '_plco_hidden', 1 );
 	} else {
 		delete_post_meta( $post_id, '_plco_hidden' );
+	}
+
+	$film_id = isset( $_POST['plco_film_image'] ) ? absint( $_POST['plco_film_image'] ) : 0;
+	if ( $film_id && wp_attachment_is_image( $film_id ) ) {
+		update_post_meta( $post_id, '_plco_film_image', $film_id );
+	} else {
+		delete_post_meta( $post_id, '_plco_film_image' );
 	}
 }
 add_action( 'save_post_plco_member', 'plco_save_member' );
