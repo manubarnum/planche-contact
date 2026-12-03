@@ -1,0 +1,17 @@
+# Normalize line endings to LF
+* text=auto eol=lf
+
+# Binary files
+*.mo   binary
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.webp binary
+*.zip  binary
+
+# Excluded from the distribution zip (git archive)
+/.gitattributes export-ignore
+/.gitignore     export-ignore
+/.github        export-ignore
+/CLAUDE.md      export-ignore
+/docs           export-ignore
