@@ -4,7 +4,7 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ Your members, categories and stored photos are kept.
 
 == Changelog ==
 
+= 0.3.2 =
+* Fix: in the slideshow, the screen reader text "(opens in a new tab)" was visible when no grid was on the same page.
+
 = 0.3.1 =
 * Fix: hidden members could still be listed when another plugin rewrites queries (for example during REST API requests). They are now also left out after the query.
 
@@ -142,6 +145,9 @@ Your members, categories and stored photos are kept.
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
+
+= 0.3.2 =
+The slideshow no longer shows "(opens in a new tab)" next to linked logos.
 
 = 0.3.1 =
 Hidden members stay hidden even when another plugin rewrites queries.

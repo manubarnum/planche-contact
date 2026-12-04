@@ -18,7 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function plco_register_assets() {
 	wp_register_style( 'planche-contact', PLCO_URL . 'assets/css/planche-contact.css', array(), PLCO_VERSION );
 	wp_register_style( 'planche-contact-film', PLCO_URL . 'assets/css/film.css', array(), PLCO_VERSION );
-	wp_register_style( 'planche-contact-slideshow', PLCO_URL . 'assets/css/slideshow.css', array(), PLCO_VERSION );
+	// The slideshow reuses .plco-sr-only from the main stylesheet: load it too.
+	wp_register_style( 'planche-contact-slideshow', PLCO_URL . 'assets/css/slideshow.css', array( 'planche-contact' ), PLCO_VERSION );
 	wp_register_script( 'planche-contact-slideshow', PLCO_URL . 'assets/js/slideshow.js', array(), PLCO_VERSION, true );
 }
 add_action( 'init', 'plco_register_assets' );
