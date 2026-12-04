@@ -3,9 +3,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Planche Contact 0.3.0\n"
+"Project-Id-Version: Planche Contact 0.3.3\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-03 20:37+0100\n"
+"POT-Creation-Date: 2026-12-04 21:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -35,84 +35,84 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: includes/admin.php:56
+#: includes/admin.php:93
 msgid "Website"
 msgstr ""
 
-#: includes/admin.php:59
+#: includes/admin.php:96
 msgid "Optional. The logo will link to this address (opens in a new tab)."
 msgstr ""
 
-#: includes/admin.php:63
+#: includes/admin.php:100
 msgid "Hide this member from the public display"
 msgstr ""
 
-#: includes/admin.php:66
+#: includes/admin.php:103
 msgid ""
 "Display order: use the \"Order\" field of the \"Attributes\" box (lowest "
 "first, then by name)."
 msgstr ""
 
-#: includes/admin.php:73 includes/admin.php:109
+#: includes/admin.php:110 includes/admin.php:146
 msgid "Film photo"
 msgstr ""
 
-#: includes/admin.php:78
+#: includes/admin.php:115
 msgid "Choose a photo"
 msgstr ""
 
-#: includes/admin.php:79
+#: includes/admin.php:116
 msgid "Remove photo"
 msgstr ""
 
-#: includes/admin.php:82
+#: includes/admin.php:119
 msgid ""
 "Photo shown in the film display (cropped to 3:2). Separate from the logo."
 msgstr ""
 
-#: includes/admin.php:110
+#: includes/admin.php:147
 msgid "Use this photo"
 msgstr ""
 
-#: includes/admin.php:166 includes/post-type.php:31
+#: includes/admin.php:203 includes/post-type.php:31
 msgid "Logo"
 msgstr ""
 
-#: includes/admin.php:167
+#: includes/admin.php:204
 msgid "Name"
 msgstr ""
 
-#: includes/admin.php:168
+#: includes/admin.php:205
 msgid "Category"
 msgstr ""
 
-#: includes/admin.php:169
+#: includes/admin.php:206
 msgid "Link"
 msgstr ""
 
-#: includes/admin.php:170
+#: includes/admin.php:207
 msgid "Order"
 msgstr ""
 
-#: includes/admin.php:250
+#: includes/admin.php:287
 msgid "Hidden"
 msgstr ""
 
-#: includes/display.php:151 includes/slideshow.php:111
+#: includes/display.php:164 includes/slideshow.php:111
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/display.php:160
+#: includes/display.php:173
 msgid "Logos"
 msgstr ""
 
 #. translators: %s: member name.
-#: includes/display.php:311
+#: includes/display.php:324
 #, php-format
 msgid "%s (website, opens in a new tab)"
 msgstr ""
 
-#: includes/display.php:328
+#: includes/display.php:341
 msgid "Member websites"
 msgstr ""
 

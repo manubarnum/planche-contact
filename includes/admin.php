@@ -42,6 +42,43 @@ function plco_add_meta_box() {
 add_action( 'add_meta_boxes_plco_member', 'plco_add_meta_box' );
 
 /**
+ * Removes the meta boxes added by other plugins (SEO, sharing, cookies…) from
+ * the member edit screen: a member is not a public page, they do not apply.
+ * Kept: publish, logo, attributes (order), category and the plugin's own
+ * boxes (`plco_` prefix).
+ */
+function plco_filter_meta_boxes() {
+	global $wp_meta_boxes;
+
+	if ( empty( $wp_meta_boxes['plco_member'] ) || ! is_array( $wp_meta_boxes['plco_member'] ) ) {
+		return;
+	}
+
+	/**
+	 * Filters the meta boxes kept on the member edit screen, besides the
+	 * plugin's own boxes (IDs starting with `plco_`), which are always kept.
+	 *
+	 * @param string[] $allowed Meta box IDs.
+	 */
+	$allowed = (array) apply_filters(
+		'plco_allowed_meta_boxes',
+		array( 'submitdiv', 'postimagediv', 'pageparentdiv', 'plco_categorydiv' )
+	);
+
+	foreach ( $wp_meta_boxes['plco_member'] as $context => $priorities ) {
+		foreach ( (array) $priorities as $priority => $boxes ) {
+			foreach ( (array) $boxes as $id => $box ) {
+				if ( false === $box || 0 === strpos( (string) $id, 'plco_' ) || in_array( $id, $allowed, true ) ) {
+					continue;
+				}
+				remove_meta_box( $id, 'plco_member', $context );
+			}
+		}
+	}
+}
+add_action( 'add_meta_boxes_plco_member', 'plco_filter_meta_boxes', PHP_INT_MAX );
+
+/**
  * Renders the "Details" meta box.
  *
  * @param WP_Post $post Current post.
@@ -252,3 +289,30 @@ function plco_post_states( $states, $post ) {
 	return $states;
 }
 add_filter( 'display_post_states', 'plco_post_states', 10, 2 );
+
+/**
+ * Removes the row actions added by other plugins (AI suggestions, duplication,
+ * SEO…) from the members list. Kept: WordPress's own actions.
+ *
+ * @param string[] $actions Row actions, keyed by name.
+ * @param WP_Post  $post    Current post.
+ * @return string[]
+ */
+function plco_filter_row_actions( $actions, $post ) {
+	if ( ! $post instanceof WP_Post || 'plco_member' !== $post->post_type ) {
+		return $actions;
+	}
+
+	/**
+	 * Filters the row actions kept in the members list.
+	 *
+	 * @param string[] $allowed Row action keys.
+	 */
+	$allowed = (array) apply_filters(
+		'plco_allowed_row_actions',
+		array( 'edit', 'inline hide-if-no-js', 'trash', 'untrash', 'delete', 'view' )
+	);
+
+	return array_intersect_key( $actions, array_flip( $allowed ) );
+}
+add_filter( 'post_row_actions', 'plco_filter_row_actions', PHP_INT_MAX, 2 );

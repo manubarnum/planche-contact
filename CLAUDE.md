@@ -17,7 +17,7 @@ WordPress plugin "Planche Contact – Member & Partner Showcase". Public repo, G
 | Option | `plco_settings` (grid_logo_height, grid_logo_width, grid_gap, grid_align, film_height, film_length, film_mobile, slideshow_width, slideshow_ratio, slideshow_duration, slideshow_names, slideshow_controls, auto_fetch, fetch_categories) |
 | Image size | `plco-film` (480×320 cropped) |
 | Cron hooks | `plco_film_refresh` (weekly), `plco_film_refresh_one` |
-| Public API | `plco_get_member_film_image_url()`, filters `plco_display_modes`, `plco_member_film_image_url` |
+| Public API | `plco_get_member_film_image_url()`, filters `plco_display_modes`, `plco_member_film_image_url`, `plco_allowed_meta_boxes`, `plco_allowed_row_actions` |
 | Shortcode | `[planche_contact categorie="…" affichage="grille\|pellicule\|diaporama" titre="…"]` (aliases `category`, `display` = `grid\|film\|slideshow`, `title`) |
 | Legacy shortcode (keep) | `[planche_contact_logos …]` = `[planche_contact affichage="grille" …]` |
 
