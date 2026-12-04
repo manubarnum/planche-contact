@@ -59,6 +59,17 @@ unzip -l dist/planche-contact-X.Y.Z.zip   # must not contain CLAUDE.md, .git*, d
 
 `dist/` is git-ignored. Excluded from the zip via `export-ignore` in `.gitattributes`.
 
+GitHub release, only from `main` after the version PR is merged (tag = version, no `v`, like the
+wordpress.org SVN tags):
+
+```bash
+git switch main && git pull --ff-only
+git archive --format=zip --prefix=planche-contact/ -o dist/planche-contact-X.Y.Z.zip HEAD
+gh release create X.Y.Z dist/planche-contact-X.Y.Z.zip --target main --title "X.Y.Z" --notes "…"
+```
+
+Notes: the readme.txt changelog entry for that version.
+
 ## Layout
 
 - `planche-contact.php` — header, constants, includes, activation hook.
