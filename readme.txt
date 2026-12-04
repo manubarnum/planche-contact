@@ -4,7 +4,7 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,8 @@ The slideshow uses `plco-slideshow`, `plco-slideshow__slide`, `plco-slideshow__m
 * `plco_get_member_film_image_url( $post_id, $size )` returns the film photo URL of a member (default size `plco-film`, 480×320 cropped).
 * The `plco_display_modes` filter registers new display modes (mode => render callback).
 * The `plco_member_film_image_url` filter changes the film photo of a member.
+* The `plco_allowed_meta_boxes` filter lists the meta boxes kept on the member edit screen (the plugin's own `plco_` boxes are always kept).
+* The `plco_allowed_row_actions` filter lists the row actions kept in the members list.
 
 == External services ==
 
@@ -122,6 +124,10 @@ Your members, categories and stored photos are kept.
 
 == Changelog ==
 
+= 0.3.3 =
+* Fix: meta boxes added by other plugins (SEO, sharing…) no longer appear on the member edit screen. Filter: `plco_allowed_meta_boxes`.
+* Fix: row actions added by other plugins (AI suggestions…) no longer appear in the members list. Filter: `plco_allowed_row_actions`.
+
 = 0.3.2 =
 * Fix: in the slideshow, the screen reader text "(opens in a new tab)" was visible when no grid was on the same page.
 
@@ -145,6 +151,9 @@ Your members, categories and stored photos are kept.
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
+
+= 0.3.3 =
+The member edit screen and the members list no longer show the boxes and actions of other plugins.
 
 = 0.3.2 =
 The slideshow no longer shows "(opens in a new tab)" next to linked logos.
