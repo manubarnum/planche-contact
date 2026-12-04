@@ -2,7 +2,7 @@
 
 WordPress plugin to showcase your members, benefactors and partners: manage them in a dedicated admin menu and display them as a logo grid, a scrolling film strip or a slideshow.
 
-> Status: **0.3.0** (grid, film, slideshow). More display modes, blocks and an import from the old Link Manager are planned for later releases.
+> Status: **0.3.2** (grid, film, slideshow). More display modes, blocks and an import from the old Link Manager are planned for later releases.
 
 ## Features
 
