@@ -100,6 +100,46 @@
 	text-overflow: ellipsis;
 }
 
+/*
+ * Featured frame (settings): not a member. Outlined with the edge-marking
+ * colour, in colour (no sepia). Themes can set --plco-featured-accent,
+ * --plco-featured-bg and --plco-featured-color.
+ */
+.plco-film__frame.plco-featured a,
+.plco-film__frame.plco-featured .plco-film__still {
+	box-shadow: inset 0 0 0 2px var(--plco-featured-accent, var(--plco-film-mark));
+}
+
+.plco-film__frame.plco-featured img { filter: none; }
+
+.plco-film__frame.plco-featured .plco-film__name {
+	color: var(--plco-featured-color, #fff);
+}
+
+/* Featured frame without an image: its text fills the frame. */
+.plco-film__text {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	padding: 4px 6px;
+	font: 700 0.6875rem/1.25 ui-monospace, "DejaVu Sans Mono", monospace;
+	letter-spacing: 0.04em;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--plco-featured-color, var(--plco-film-mark));
+	background: var(--plco-featured-bg, #2a2722);
+	overflow: hidden;
+}
+
+.plco-film__frame a:hover .plco-film__text,
+.plco-film__frame a:focus-visible .plco-film__text {
+	background: var(--plco-featured-accent, var(--plco-film-mark));
+	color: var(--plco-film-bg);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.plco-film { overflow-x: auto; }
 	.plco-film__track { animation: none; }

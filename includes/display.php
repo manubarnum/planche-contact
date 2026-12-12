@@ -78,8 +78,9 @@ function plco_get_members( $categories = array() ) {
  * Available display modes: mode => render callback.
  *
  * Each callback receives the members (WP_Post[]) and an array of arguments
- * (`title`, and `mobile`: true when it renders the phone version of a
- * [planche_contact mobile="…"] shortcode) and returns HTML.
+ * (`title`, `categories`: category slugs of the shortcode, and `mobile`: true
+ * when it renders the phone version of a [planche_contact mobile="…"]
+ * shortcode) and returns HTML.
  *
  * @return array<string, callable>
  */
@@ -139,6 +140,8 @@ function plco_render( $mode, $categories = array(), $args = array(), $mobile_mod
 			'mobile' => false,
 		)
 	);
+	// Categories of the shortcode, for filters (plco_filmstrip_items).
+	$args['categories'] = $categories;
 	$modes       = plco_display_modes();
 	$mode        = plco_normalize_mode( $mode );
 	$mobile_mode = plco_normalize_mode( $mobile_mode, '' );
@@ -295,8 +298,65 @@ function plco_get_member_film_image_url( $post_id, $size = 'plco-film' ) {
 }
 
 /**
+ * Whether a URL leads to another website than this one.
+ *
+ * @param string $url URL.
+ * @return bool
+ */
+function plco_is_external_url( $url ) {
+	$host = wp_parse_url( $url, PHP_URL_HOST );
+	if ( ! $host ) {
+		return false;
+	}
+	$home = wp_parse_url( home_url(), PHP_URL_HOST );
+
+	return strtolower( (string) $host ) !== strtolower( (string) $home );
+}
+
+/**
+ * Featured frame of the film, from the settings, or null when it is off or
+ * has no text. It is not a member: it only exists in the film items.
+ *
+ * @return array|null Film item (see plco_render_film()).
+ */
+function plco_get_featured_film_item() {
+	$s = plco_get_settings();
+	if ( ! $s['featured_enabled'] || '' === $s['featured_text'] ) {
+		return null;
+	}
+
+	$img    = '';
+	$srcset = '';
+	if ( $s['featured_image'] ) {
+		$size   = plco_film_image_size( $s['featured_image'], 'plco-film' );
+		$img    = (string) wp_get_attachment_image_url( $s['featured_image'], $size );
+		$srcset = (string) wp_get_attachment_image_srcset( $s['featured_image'], $size );
+	}
+
+	$url      = $s['featured_url'];
+	$external = '' !== $url && plco_is_external_url( $url );
+
+	return array(
+		'url'      => $url,
+		'img'      => $img,
+		'srcset'   => $srcset,
+		'name'     => $s['featured_text'],
+		'label'    => $external
+			? sprintf(
+				/* translators: %s: text of the featured frame. */
+				__( '%s (opens in a new tab)', 'planche-contact' ),
+				$s['featured_text']
+			)
+			: $s['featured_text'],
+		'external' => $external,
+		'class'    => 'plco-featured',
+	);
+}
+
+/**
  * Film strip: member photos scrolling in a strip of negative.
- * Members without a film photo are left out.
+ * Members without a film photo are left out. The featured frame (settings)
+ * is added once per loop, at the start or at the end.
  *
  * @param WP_Post[] $members Members to display.
  * @param array     $args    `title`: accessible name of the strip.
@@ -312,14 +372,46 @@ function plco_render_film( $members, $args ) {
 		// Media library photo: several sizes, the browser picks the smallest fit.
 		$film_id = (int) get_post_meta( $member->ID, '_plco_film_image', true );
 		$srcset  = $film_id ? (string) wp_get_attachment_image_srcset( $film_id, plco_film_image_size( $film_id, 'plco-film' ) ) : '';
+		$name    = wp_strip_all_tags( get_the_title( $member ) );
 
 		$items[] = array(
-			'url'    => (string) get_post_meta( $member->ID, '_plco_url', true ),
-			'img'    => $img,
-			'srcset' => $srcset,
-			'name'   => wp_strip_all_tags( get_the_title( $member ) ),
+			'url'      => (string) get_post_meta( $member->ID, '_plco_url', true ),
+			'img'      => $img,
+			'srcset'   => $srcset,
+			'name'     => $name,
+			'label'    => sprintf(
+				/* translators: %s: member name. */
+				__( '%s (website, opens in a new tab)', 'planche-contact' ),
+				$name
+			),
+			'external' => true,
+			'class'    => '',
 		);
 	}
+
+	$featured = plco_get_featured_film_item();
+	if ( $featured ) {
+		if ( 'end' === plco_get_settings()['featured_position'] ) {
+			$items[] = $featured;
+		} else {
+			array_unshift( $items, $featured );
+		}
+	}
+
+	/**
+	 * Filters the frames of a film, once per loop (the copy that makes the
+	 * loop seamless is built afterwards).
+	 *
+	 * Each item is an array: `url` (link, '' for none), `img` (image URL,
+	 * '' for a text frame), `srcset`, `name` (text on the frame), `label`
+	 * (accessible name of the link), `external` (opens in a new tab) and
+	 * `class` (extra CSS classes, 'plco-featured' for the featured frame).
+	 *
+	 * @param array[] $items Film items.
+	 * @param array   $args  Display arguments (`title`, `mobile`, `categories`).
+	 */
+	$items = apply_filters( 'plco_filmstrip_items', $items, $args );
+	$items = is_array( $items ) ? array_values( array_filter( $items, 'is_array' ) ) : array();
 
 	if ( ! $items ) {
 		return '';
@@ -341,24 +433,40 @@ function plco_render_film( $members, $args ) {
 	$html = '';
 	foreach ( array( false, true ) as $clone ) {
 		foreach ( $items as $item ) {
-			$inner = sprintf(
-				'<img src="%1$s"%5$s alt="" width="%2$d" height="%3$d" loading="lazy" decoding="async"><span class="plco-film__name">%4$s</span>',
-				esc_url( $item['img'] ),
-				$frame['w'],
-				$frame['h'],
-				esc_html( $item['name'] ),
-				'' !== $item['srcset'] ? sprintf( ' srcset="%1$s" sizes="%2$dpx"', esc_attr( $item['srcset'] ), $frame['w'] ) : ''
+			$item = wp_parse_args(
+				$item,
+				array(
+					'url'      => '',
+					'img'      => '',
+					'srcset'   => '',
+					'name'     => '',
+					'label'    => '',
+					'external' => true,
+					'class'    => '',
+				)
 			);
+			$name = (string) $item['name'];
+			$url  = (string) $item['url'];
 
-			if ( '' !== $item['url'] ) {
-				$label = sprintf(
-					/* translators: %s: member name. */
-					__( '%s (website, opens in a new tab)', 'planche-contact' ),
-					$item['name']
-				);
+			if ( '' !== (string) $item['img'] ) {
 				$inner = sprintf(
-					'<a href="%1$s" target="_blank" rel="noopener"%2$s>%3$s</a>',
-					esc_url( $item['url'] ),
+					'<img src="%1$s"%5$s alt="" width="%2$d" height="%3$d" loading="lazy" decoding="async"><span class="plco-film__name">%4$s</span>',
+					esc_url( $item['img'] ),
+					$frame['w'],
+					$frame['h'],
+					esc_html( $name ),
+					'' !== (string) $item['srcset'] ? sprintf( ' srcset="%1$s" sizes="%2$dpx"', esc_attr( $item['srcset'] ), $frame['w'] ) : ''
+				);
+			} else {
+				$inner = '<span class="plco-film__text">' . esc_html( $name ) . '</span>';
+			}
+
+			if ( '' !== $url ) {
+				$label = '' !== (string) $item['label'] ? (string) $item['label'] : $name;
+				$inner = sprintf(
+					'<a href="%1$s"%2$s%3$s>%4$s</a>',
+					esc_url( $url ),
+					$item['external'] ? ' target="_blank" rel="noopener"' : '',
 					$clone ? ' tabindex="-1"' : ' aria-label="' . esc_attr( $label ) . '"',
 					$inner
 				);
@@ -366,7 +474,8 @@ function plco_render_film( $members, $args ) {
 				$inner = '<span class="plco-film__still">' . $inner . '</span>';
 			}
 
-			$html .= '<li class="plco-film__frame"' . ( $clone ? ' aria-hidden="true"' : '' ) . '>' . $inner . '</li>';
+			$class = trim( 'plco-film__frame ' . (string) $item['class'] );
+			$html .= '<li class="' . esc_attr( $class ) . '"' . ( $clone ? ' aria-hidden="true"' : '' ) . '>' . $inner . '</li>';
 		}
 	}
 
