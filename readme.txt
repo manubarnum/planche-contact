@@ -129,7 +129,7 @@ Your members, categories and stored photos are kept.
 == Changelog ==
 
 = 0.5.0 =
-* New featured frame in the film (Settings → Film display): your own image, text and link, shown once per loop at the start or the end. Off by default. It is not a member and does not appear anywhere else.
+* New featured frame in the film (Settings → Film display): your own image, text and link, shown once per loop at the start, in the middle or at the end. Off by default. It is not a member and does not appear anywhere else.
 * New `plco_filmstrip_items` filter to add or change the frames of a film.
 * Display callbacks also receive the shortcode categories (`categories` argument).
 

@@ -56,8 +56,9 @@ function plco_slideshow_ratio_choices() {
  */
 function plco_featured_position_choices() {
 	return array(
-		'start' => __( 'Start of the film', 'planche-contact' ),
-		'end'   => __( 'End of the film', 'planche-contact' ),
+		'start'  => __( 'Start of the film', 'planche-contact' ),
+		'middle' => __( 'Middle of the film', 'planche-contact' ),
+		'end'    => __( 'End of the film', 'planche-contact' ),
 	);
 }
 

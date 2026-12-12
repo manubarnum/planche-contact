@@ -356,7 +356,7 @@ function plco_get_featured_film_item() {
 /**
  * Film strip: member photos scrolling in a strip of negative.
  * Members without a film photo are left out. The featured frame (settings)
- * is added once per loop, at the start or at the end.
+ * is added once per loop, at the start, in the middle or at the end.
  *
  * @param WP_Post[] $members Members to display.
  * @param array     $args    `title`: accessible name of the strip.
@@ -391,8 +391,12 @@ function plco_render_film( $members, $args ) {
 
 	$featured = plco_get_featured_film_item();
 	if ( $featured ) {
-		if ( 'end' === plco_get_settings()['featured_position'] ) {
+		$position = plco_get_settings()['featured_position'];
+		if ( 'end' === $position ) {
 			$items[] = $featured;
+		} elseif ( 'middle' === $position ) {
+			// After the first half of the members (rounded down).
+			array_splice( $items, (int) floor( count( $items ) / 2 ), 0, array( $featured ) );
 		} else {
 			array_unshift( $items, $featured );
 		}
