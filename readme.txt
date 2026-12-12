@@ -4,7 +4,7 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,10 @@ Your members, categories and stored photos are kept.
 
 == Changelog ==
 
+= 0.4.1 =
+* Fix: grid and slideshow titles are aligned left, with space above them.
+* Fix: the slideshow title sits on the left edge of the column instead of being shifted towards the centre.
+
 = 0.4.0 =
 * New `mobile` shortcode attribute: another display on screens of 900px and narrower, for example `[planche_contact affichage="grille" mobile="diaporama"]`.
 
@@ -157,6 +161,9 @@ Your members, categories and stored photos are kept.
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
+
+= 0.4.1 =
+Titles aligned left, with space above them.
 
 = 0.4.0 =
 New `mobile` attribute to show another display on phones. Existing shortcodes keep working.
