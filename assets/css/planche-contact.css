@@ -10,8 +10,10 @@
 	text-align: var(--plco-grid-text-align, center);
 }
 
+/* Title on the left, whatever the grid alignment, with space above it. */
 .plco-logos__title {
-	margin: 0 0 1.2rem;
+	margin: 1.5rem 0 1.2rem;
+	text-align: left;
 }
 
 .plco-logos__list {
@@ -85,8 +87,8 @@
 	}
 
 	/* Slideshow on phones: at most about 320px wide, centred. */
-	.plco-ecran-mobile .plco-slideshow {
+	.plco-ecran-mobile .plco-slideshow__viewport,
+	.plco-ecran-mobile .plco-slideshow__controls {
 		max-width: min(var(--plco-slideshow-max, 300px), 320px);
-		margin-inline: auto;
 	}
 }
