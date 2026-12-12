@@ -87,8 +87,8 @@
 	}
 
 	/* Slideshow on phones: at most about 320px wide, centred. */
-	.plco-ecran-mobile .plco-slideshow {
+	.plco-ecran-mobile .plco-slideshow__viewport,
+	.plco-ecran-mobile .plco-slideshow__controls {
 		max-width: min(var(--plco-slideshow-max, 300px), 320px);
-		margin-inline: auto;
 	}
 }

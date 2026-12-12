@@ -6,6 +6,12 @@
 .plco-slideshow {
 	--plco-slideshow-bg: rgba(127, 127, 127, 0.12);
 	--plco-slideshow-logo-bg: #fff;
+}
+
+/* Only the slides and the buttons are limited in width and centred: the
+   title stays on the left edge of the column. */
+.plco-slideshow__viewport,
+.plco-slideshow__controls {
 	max-width: var(--plco-slideshow-max, 300px);
 	margin-inline: auto;
 }
