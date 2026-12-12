@@ -2,7 +2,7 @@
 
 WordPress plugin to showcase your members, benefactors and partners: manage them in a dedicated admin menu and display them as a logo grid, a scrolling film strip or a slideshow.
 
-> Status: **0.3.2** (grid, film, slideshow). More display modes, blocks and an import from the old Link Manager are planned for later releases.
+> Status: **0.4.0** (grid, film, slideshow). More display modes, blocks and an import from the old Link Manager are planned for later releases.
 
 ## Features
 
@@ -10,7 +10,7 @@ WordPress plugin to showcase your members, benefactors and partners: manage them
 - Per member: name, website (`_plco_url`), logo (featured image), film photo (`_plco_film_image`), order (`menu_order`), visible/hidden (`_plco_hidden`).
 - Categories (`plco_category`): `adherent`, `bienfaiteur`, `partenaire` created on activation, extensible.
 - Admin list with logo, category, link and order columns, sorted by order then name.
-- Shortcode `[planche_contact categorie="adherent" affichage="pellicule"]`: `affichage` = `grille` (default), `pellicule` or `diaporama` (aliases `display` = `grid`/`film`/`slideshow`, `category`, `title`). `[planche_contact_logos]` kept as a grid alias.
+- Shortcode `[planche_contact categorie="adherent" affichage="pellicule"]`: `affichage` = `grille` (default), `pellicule` or `diaporama` (aliases `display` = `grid`/`film`/`slideshow`, `category`, `title`). `mobile` (same values as `affichage`) shows another display at 900px and below, e.g. `affichage="grille" mobile="diaporama"`. `[planche_contact_logos]` kept as a grid alias.
 - Settings page: grid (logo size, spacing, alignment), film (height, length, phones), slideshow (width, format, duration, names), optional automatic photos from member websites for chosen categories (off by default, server-side, cached locally, film only; partners keep their logo).
 - Translation ready; French included.
 

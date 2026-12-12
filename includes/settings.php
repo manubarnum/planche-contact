@@ -347,6 +347,9 @@ function plco_render_settings_page() {
 				</tr>
 			</table>
 
+			<h2><?php esc_html_e( 'Another display on phones', 'planche-contact' ); ?></h2>
+			<p><?php esc_html_e( 'Add the mobile attribute to show another display on screens of 900px and narrower, for example [planche_contact affichage="grille" mobile="diaporama"]. It takes the same values as affichage. Both displays are in the page and only one is shown, with its title. On phones, the slideshow is at most 320px wide and the film always shows, whatever its "On phones" setting.', 'planche-contact' ); ?></p>
+
 			<?php
 			/**
 			 * Fires after the built-in display sections of the settings form.

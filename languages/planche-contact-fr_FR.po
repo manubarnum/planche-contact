@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Planche Contact 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-04 21:45+0100\n"
+"POT-Creation-Date: 2026-12-12 19:40+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -106,21 +106,21 @@ msgstr "Ordre"
 msgid "Hidden"
 msgstr "Masqué"
 
-#: includes/display.php:164 includes/slideshow.php:111
+#: includes/display.php:193 includes/slideshow.php:113
 msgid "(opens in a new tab)"
 msgstr "(s’ouvre dans un nouvel onglet)"
 
-#: includes/display.php:173
+#: includes/display.php:202
 msgid "Logos"
 msgstr "Logos"
 
 #. translators: %s: member name.
-#: includes/display.php:324
+#: includes/display.php:356
 #, php-format
 msgid "%s (website, opens in a new tab)"
 msgstr "%s (site web, s’ouvre dans un nouvel onglet)"
 
-#: includes/display.php:341
+#: includes/display.php:373
 msgid "Member websites"
 msgstr "Sites des adhérents"
 
@@ -167,8 +167,8 @@ msgstr ""
 msgid "Photos refreshed: %1$d updated, %2$d failed."
 msgstr "Photos rafraîchies : %1$d mises à jour, %2$d échecs."
 
-#: includes/film-fetch.php:712 includes/settings.php:359
-#: includes/settings.php:362
+#: includes/film-fetch.php:712 includes/settings.php:362
+#: includes/settings.php:365
 msgid "Automatic photos"
 msgstr "Photos automatiques"
 
@@ -486,13 +486,33 @@ msgstr "Boutons"
 msgid "Show previous, pause and next buttons under the slideshow"
 msgstr "Afficher les boutons précédent, pause et suivant sous le diaporama"
 
-#: includes/settings.php:366
+#: includes/settings.php:350
+msgid "Another display on phones"
+msgstr "Un autre affichage sur téléphone"
+
+#: includes/settings.php:351
+msgid ""
+"Add the mobile attribute to show another display on screens of 900px and "
+"narrower, for example [planche_contact affichage=\"grille\" "
+"mobile=\"diaporama\"]. It takes the same values as affichage. Both displays "
+"are in the page and only one is shown, with its title. On phones, the "
+"slideshow is at most 320px wide and the film always shows, whatever its \"On "
+"phones\" setting."
+msgstr ""
+"Ajoutez l’attribut mobile pour montrer un autre affichage sur les écrans de "
+"900 px de large ou moins, par exemple [planche_contact affichage=\"grille\" "
+"mobile=\"diaporama\"]. Il prend les mêmes valeurs qu’affichage. Les deux "
+"affichages sont dans la page et un seul est montré, avec son titre. Sur "
+"téléphone, le diaporama fait au plus 320 px de large et la pellicule "
+"s’affiche toujours, quel que soit son réglage « Sur téléphone »."
+
+#: includes/settings.php:369
 msgid "Fetch a photo from the website of members who have no film photo"
 msgstr ""
 "Récupérer une photo sur le site des membres qui n’ont pas de photo de "
 "pellicule"
 
-#: includes/settings.php:368
+#: includes/settings.php:371
 msgid ""
 "Off by default. When on, this server contacts each member website once a "
 "week (a random photo from a Piwigo or Lychee gallery, otherwise the page "
@@ -505,11 +525,11 @@ msgstr ""
 "enregistrées sur ce site : les visiteurs ne se connectent jamais aux sites "
 "des membres."
 
-#: includes/settings.php:372 includes/settings.php:375
+#: includes/settings.php:375 includes/settings.php:378
 msgid "Categories"
 msgstr "Catégories"
 
-#: includes/settings.php:385
+#: includes/settings.php:388
 msgid ""
 "Only members of these categories get an automatic photo. It is used by the "
 "film only; elsewhere, a member with a logo always shows the logo. A partner "
@@ -520,36 +540,36 @@ msgstr ""
 "son logo. Un partenaire qui est aussi dans une catégorie cochée reçoit une "
 "photo pour la pellicule."
 
-#: includes/slideshow.php:118
+#: includes/slideshow.php:120
 msgid "slide"
 msgstr "vue"
 
 #. translators: 1: slide number, 2: number of slides.
-#: includes/slideshow.php:120
+#: includes/slideshow.php:122
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d sur %2$d"
 
-#: includes/slideshow.php:135
+#: includes/slideshow.php:137
 msgid "Previous slide"
 msgstr "Vue précédente"
 
-#: includes/slideshow.php:136
+#: includes/slideshow.php:138
 msgid "Pause the slideshow"
 msgstr "Mettre le diaporama en pause"
 
-#: includes/slideshow.php:137
+#: includes/slideshow.php:139
 msgid "Play the slideshow"
 msgstr "Relancer le diaporama"
 
-#: includes/slideshow.php:138
+#: includes/slideshow.php:140
 msgid "Next slide"
 msgstr "Vue suivante"
 
-#: includes/slideshow.php:144
+#: includes/slideshow.php:146
 msgid "Members"
 msgstr "Membres"
 
-#: includes/slideshow.php:148
+#: includes/slideshow.php:150
 msgid "carousel"
 msgstr "carrousel"
