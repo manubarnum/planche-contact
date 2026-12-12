@@ -4,7 +4,7 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.3
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,7 @@ Attributes:
 * `affichage` (or `display`): `grille` / `grid` (default), `pellicule` / `film` or `diaporama` / `slideshow`.
 * `categorie` (or `category`): category slug, or several slugs separated by commas. Example: `categorie="partenaire"`.
 * `titre` (or `title`): heading above the grid or the slideshow; for the film, the accessible name of the strip.
+* `mobile`: another display for screens of 900px and narrower, same values as `affichage`. Both displays are in the page and only one is shown, with its title. On phones, the slideshow is at most 320px wide and the film always shows, whatever its "On phones" setting. Without it, or with the same value as `affichage`, nothing changes.
 
 Examples:
 
@@ -45,6 +46,8 @@ Examples:
 `[planche_contact categorie="adherent" affichage="pellicule"]`
 
 `[planche_contact categorie="partenaire" affichage="diaporama"]`
+
+`[planche_contact categorie="partenaire" affichage="grille" mobile="diaporama"]`
 
 `[planche_contact_logos]` (version 0.1) still works and shows the grid.
 
@@ -124,6 +127,9 @@ Your members, categories and stored photos are kept.
 
 == Changelog ==
 
+= 0.4.0 =
+* New `mobile` shortcode attribute: another display on screens of 900px and narrower, for example `[planche_contact affichage="grille" mobile="diaporama"]`.
+
 = 0.3.3 =
 * Fix: meta boxes added by other plugins (SEO, sharing…) no longer appear on the member edit screen. Filter: `plco_allowed_meta_boxes`.
 * Fix: row actions added by other plugins (AI suggestions…) no longer appear in the members list. Filter: `plco_allowed_row_actions`.
@@ -151,6 +157,9 @@ Your members, categories and stored photos are kept.
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
+
+= 0.4.0 =
+New `mobile` attribute to show another display on phones. Existing shortcodes keep working.
 
 = 0.3.3 =
 The member edit screen and the members list no longer show the boxes and actions of other plugins.
