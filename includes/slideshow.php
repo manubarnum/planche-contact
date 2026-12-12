@@ -77,7 +77,8 @@ function plco_slideshow_picture( $post_id, $alt, $width ) {
  * Slideshow renderer.
  *
  * @param WP_Post[] $members Members to display.
- * @param array     $args    `title`: optional heading.
+ * @param array     $args    `title`: optional heading; `mobile`: phone version
+ *                           of [planche_contact mobile="diaporama"] (at most 320px wide).
  * @return string
  */
 function plco_render_slideshow( $members, $args ) {
@@ -86,12 +87,13 @@ function plco_render_slideshow( $members, $args ) {
 
 	$s     = plco_get_settings();
 	$total = count( $members );
+	$width = empty( $args['mobile'] ) ? (int) $s['slideshow_width'] : min( (int) $s['slideshow_width'], 320 );
 
 	$slides = '';
 	foreach ( array_values( $members ) as $i => $member ) {
 		$name    = wp_strip_all_tags( get_the_title( $member ) );
 		$url     = (string) get_post_meta( $member->ID, '_plco_url', true );
-		$picture = plco_slideshow_picture( $member->ID, $s['slideshow_names'] ? '' : $name, $s['slideshow_width'] );
+		$picture = plco_slideshow_picture( $member->ID, $s['slideshow_names'] ? '' : $name, $width );
 
 		$media = 'text' === $picture['type']
 			? '<span class="plco-slideshow__media plco-slideshow__media--text">' . esc_html( $name ) . '</span>'
@@ -148,7 +150,7 @@ function plco_render_slideshow( $members, $args ) {
 		esc_attr__( 'carousel', 'planche-contact' ),
 		esc_attr( $label ),
 		$s['slideshow_duration'] * 1000,
-		$s['slideshow_width'],
+		$width,
 		esc_attr( $s['slideshow_ratio'] ),
 		$heading,
 		$slides,

@@ -78,7 +78,8 @@ function plco_get_members( $categories = array() ) {
  * Available display modes: mode => render callback.
  *
  * Each callback receives the members (WP_Post[]) and an array of arguments
- * (`title`) and returns HTML.
+ * (`title`, and `mobile`: true when it renders the phone version of a
+ * [planche_contact mobile="…"] shortcode) and returns HTML.
  *
  * @return array<string, callable>
  */
@@ -96,10 +97,11 @@ function plco_display_modes() {
 /**
  * Normalizes a display mode name (French aliases accepted).
  *
- * @param string $mode Requested mode.
- * @return string Known mode, or 'grid'.
+ * @param string $mode    Requested mode.
+ * @param string $default Returned for an unknown mode.
+ * @return string Known mode, or $default.
  */
-function plco_normalize_mode( $mode ) {
+function plco_normalize_mode( $mode, $default = 'grid' ) {
 	$aliases = array(
 		'grille'    => 'grid',
 		'pellicule' => 'film',
@@ -108,27 +110,54 @@ function plco_normalize_mode( $mode ) {
 	$mode    = sanitize_key( $mode );
 	$mode    = isset( $aliases[ $mode ] ) ? $aliases[ $mode ] : $mode;
 
-	return isset( plco_display_modes()[ $mode ] ) ? $mode : 'grid';
+	return isset( plco_display_modes()[ $mode ] ) ? $mode : $default;
 }
 
 /**
- * Renders members with a display mode.
+ * Renders members with a display mode, and optionally another one on phones.
  *
- * @param string   $mode       Display mode (see plco_display_modes()).
- * @param string[] $categories Category slugs (empty = all).
- * @param array    $args       Arguments passed to the renderer (`title`).
+ * With a phone mode different from the main one, both are rendered, each in
+ * its own container (.plco-ecran-large, .plco-ecran-mobile); the stylesheet
+ * shows only one of them, switching at 900px like the film.
+ *
+ * @param string   $mode        Display mode (see plco_display_modes()).
+ * @param string[] $categories  Category slugs (empty = all).
+ * @param array    $args        Arguments passed to the renderer (`title`).
+ * @param string   $mobile_mode Display mode under 900px ('' = same as $mode).
  * @return string
  */
-function plco_render( $mode, $categories = array(), $args = array() ) {
+function plco_render( $mode, $categories = array(), $args = array(), $mobile_mode = '' ) {
 	$members = plco_get_members( $categories );
 	if ( ! $members ) {
 		return '';
 	}
 
-	$args     = wp_parse_args( $args, array( 'title' => '' ) );
-	$renderer = plco_display_modes()[ plco_normalize_mode( $mode ) ];
+	$args        = wp_parse_args(
+		$args,
+		array(
+			'title'  => '',
+			'mobile' => false,
+		)
+	);
+	$modes       = plco_display_modes();
+	$mode        = plco_normalize_mode( $mode );
+	$mobile_mode = plco_normalize_mode( $mobile_mode, '' );
 
-	return (string) call_user_func( $renderer, $members, $args );
+	if ( '' === $mobile_mode || $mobile_mode === $mode ) {
+		return (string) call_user_func( $modes[ $mode ], $members, $args );
+	}
+
+	$large = (string) call_user_func( $modes[ $mode ], $members, array_merge( $args, array( 'mobile' => false ) ) );
+	$small = (string) call_user_func( $modes[ $mobile_mode ], $members, array_merge( $args, array( 'mobile' => true ) ) );
+	if ( '' === $large && '' === $small ) {
+		return '';
+	}
+
+	// The switch rules are in the main stylesheet.
+	wp_enqueue_style( 'planche-contact' );
+
+	return '<div class="plco-ecran-large">' . $large . '</div>'
+		. '<div class="plco-ecran-mobile">' . $small . '</div>';
 }
 
 /**
@@ -301,8 +330,11 @@ function plco_render_film( $members, $args ) {
 	$s     = plco_get_settings();
 	$frame = plco_film_frame( $s['film_height'] );
 
-	// Under 900px, the strip only shows with this class.
-	$mobile = 'everywhere' === $s['film_mobile'] || ( 'front' === $s['film_mobile'] && is_front_page() );
+	// Under 900px, the strip only shows with this class. The phone version of
+	// [planche_contact mobile="pellicule"] always shows it.
+	$mobile = ! empty( $args['mobile'] )
+		|| 'everywhere' === $s['film_mobile']
+		|| ( 'front' === $s['film_mobile'] && is_front_page() );
 
 	// Two passes: the second one, hidden from assistive technologies, makes
 	// the loop seamless (scrolls by -50%).
@@ -371,6 +403,7 @@ function plco_shortcode_att( $atts, $fr, $en ) {
  * Usage: [planche_contact categorie="adherent" affichage="pellicule" titre="Our members"]
  * Displays: grille (grid), pellicule (film), diaporama (slideshow).
  * English aliases: category, display, title.
+ * mobile="…" (same values as affichage): another display under 900px.
  * Several categories: categorie="partenaire,bienfaiteur".
  *
  * @param array|string $atts Shortcode attributes.
@@ -387,6 +420,7 @@ function plco_shortcode( $atts, $content = '', $tag = 'planche_contact' ) {
 			'title'     => '',
 			'affichage' => '',
 			'display'   => '',
+			'mobile'    => '',
 		),
 		$atts,
 		$tag
@@ -398,7 +432,8 @@ function plco_shortcode( $atts, $content = '', $tag = 'planche_contact' ) {
 	return plco_render(
 		$mode,
 		$slugs,
-		array( 'title' => sanitize_text_field( plco_shortcode_att( $atts, 'titre', 'title' ) ) )
+		array( 'title' => sanitize_text_field( plco_shortcode_att( $atts, 'titre', 'title' ) ) ),
+		(string) $atts['mobile']
 	);
 }
 add_shortcode( 'planche_contact', 'plco_shortcode' );
