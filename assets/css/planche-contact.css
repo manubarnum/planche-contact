@@ -60,3 +60,33 @@
 	white-space: nowrap;
 	border: 0;
 }
+
+/*
+ * [planche_contact mobile="…"]: two renderings, only one shown. Same switch
+ * as the film: the phone one at 900px and below. The visible container is
+ * transparent to layout (display: contents), so each display behaves as if
+ * it were inserted alone.
+ */
+.plco-ecran-large {
+	display: contents;
+}
+
+.plco-ecran-mobile {
+	display: none;
+}
+
+@media (max-width: 900px) {
+	.plco-ecran-large {
+		display: none;
+	}
+
+	.plco-ecran-mobile {
+		display: contents;
+	}
+
+	/* Slideshow on phones: at most about 320px wide, centred. */
+	.plco-ecran-mobile .plco-slideshow {
+		max-width: min(var(--plco-slideshow-max, 300px), 320px);
+		margin-inline: auto;
+	}
+}
