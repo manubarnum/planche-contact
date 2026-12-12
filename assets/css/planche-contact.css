@@ -10,8 +10,10 @@
 	text-align: var(--plco-grid-text-align, center);
 }
 
+/* Title on the left, whatever the grid alignment, with space above it. */
 .plco-logos__title {
-	margin: 0 0 1.2rem;
+	margin: 1.5rem 0 1.2rem;
+	text-align: left;
 }
 
 .plco-logos__list {

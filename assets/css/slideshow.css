@@ -11,7 +11,8 @@
 }
 
 .plco-slideshow__title {
-	margin: 0 0 0.75rem;
+	margin: 1.5rem 0 0.75rem;
+	text-align: left;
 }
 
 .plco-slideshow__viewport {
