@@ -127,13 +127,20 @@ function plco_render_meta_box( $post ) {
 }
 
 /**
- * Loads the media library and the photo picker script on the member edit screen.
+ * Loads the media library and the photo picker script on the member edit
+ * screen and on the settings page (featured frame image).
  *
  * @param string $hook_suffix Current admin page.
  */
 function plco_admin_enqueue( $hook_suffix ) {
 	$screen = get_current_screen();
-	if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) || ! $screen || 'plco_member' !== $screen->post_type ) {
+	if ( ! $screen ) {
+		return;
+	}
+
+	$edit     = in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) && 'plco_member' === $screen->post_type;
+	$settings = 'plco_member_page_plco-settings' === $screen->id;
+	if ( ! $edit && ! $settings ) {
 		return;
 	}
 
@@ -142,10 +149,15 @@ function plco_admin_enqueue( $hook_suffix ) {
 	wp_localize_script(
 		'plco-admin-media',
 		'plcoMedia',
-		array(
-			'title'  => __( 'Film photo', 'planche-contact' ),
-			'button' => __( 'Use this photo', 'planche-contact' ),
-		)
+		$edit
+			? array(
+				'title'  => __( 'Film photo', 'planche-contact' ),
+				'button' => __( 'Use this photo', 'planche-contact' ),
+			)
+			: array(
+				'title'  => __( 'Featured frame image', 'planche-contact' ),
+				'button' => __( 'Use this image', 'planche-contact' ),
+			)
 	);
 }
 add_action( 'admin_enqueue_scripts', 'plco_admin_enqueue' );
