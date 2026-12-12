@@ -14,14 +14,16 @@ WordPress plugin "Planche Contact – Member & Partner Showcase". Public repo, G
 | Meta: hidden flag | `_plco_hidden` (`1` = hidden; absent = visible) |
 | Meta: film photo | `_plco_film_image` (attachment ID) |
 | Meta: automatic photo state | `_plco_film_auto` (array: file, source, origin, site, fetched_at / error) |
-| Option | `plco_settings` (grid_logo_height, grid_logo_width, grid_gap, grid_align, film_height, film_length, film_mobile, slideshow_width, slideshow_ratio, slideshow_duration, slideshow_names, slideshow_controls, auto_fetch, fetch_categories) |
+| Option | `plco_settings` (grid_logo_height, grid_logo_width, grid_gap, grid_align, film_height, film_length, film_mobile, slideshow_width, slideshow_ratio, slideshow_duration, slideshow_names, slideshow_controls, featured_enabled, featured_image, featured_text, featured_url, featured_position, auto_fetch, fetch_categories) |
 | Image size | `plco-film` (480×320 cropped) |
 | Cron hooks | `plco_film_refresh` (weekly), `plco_film_refresh_one` |
-| Public API | `plco_get_member_film_image_url()`, filters `plco_display_modes`, `plco_member_film_image_url`, `plco_allowed_meta_boxes`, `plco_allowed_row_actions` |
+| Public API | `plco_get_member_film_image_url()`, filters `plco_display_modes`, `plco_member_film_image_url`, `plco_filmstrip_items`, `plco_allowed_meta_boxes`, `plco_allowed_row_actions` |
 | Shortcode | `[planche_contact categorie="…" affichage="grille\|pellicule\|diaporama" titre="…"]` (aliases `category`, `display` = `grid\|film\|slideshow`, `title`) |
 | Legacy shortcode (keep) | `[planche_contact_logos …]` = `[planche_contact affichage="grille" …]` |
 
 Logo = featured image, order = `menu_order`, name = post title.
+
+Featured frame of the film (0.5.0): set in the settings (off by default, no default image, text or link), rendered only by `plco_render_film()` through the `plco_filmstrip_items` filter. Deliberately NOT a `plco_member`: it never enters member queries, the other displays, the app API or exports. Added once per loop before the seamless-loop copy, so the copy stays `aria-hidden` like the others. Text is required (it is the accessible name); internal links open in the same tab.
 
 ## Rules
 
@@ -76,10 +78,10 @@ Notes: the readme.txt changelog entry for that version.
 - `includes/post-type.php` — post type, taxonomy, meta registration, default terms.
 - `includes/admin.php` — meta box, save handler, list columns, ordering, post states.
 - `includes/settings.php` — settings page (Settings API), `plco_get_settings()`, film frame geometry.
-- `includes/display.php` — `[planche_contact]` shortcode, display modes registry (`plco_display_modes` filter), grid and film renderers, `plco_get_member_film_image_url()`.
+- `includes/display.php` — `[planche_contact]` shortcode, display modes registry (`plco_display_modes` filter), grid and film renderers (featured frame, `plco_filmstrip_items` filter), `plco_get_member_film_image_url()`.
 - `includes/slideshow.php` — slideshow renderer (film photo → logo → automatic photo → name).
 - `includes/film-fetch.php` — opt-in automatic film photos (Piwigo / Lychee / og:image / Coppermine), limited to chosen categories (partners excluded by default), used by the film only; cron, refresh button.
 - `assets/css/planche-contact.css`, `assets/css/film.css`, `assets/css/slideshow.css`, `assets/js/slideshow.js` — front-end styles, registered on `init` and enqueued only when a display renders (block themes render template parts before `wp_head`).
-- `assets/js/admin-media.js` — film photo picker (admin only).
+- `assets/js/admin-media.js` — image picker: member film photo and featured frame image (admin only).
 - `languages/` — POT + bundled translations.
 - `bin/` — dev scripts (excluded from the zip).
