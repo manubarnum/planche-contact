@@ -11,7 +11,8 @@ WordPress plugin to showcase your members, benefactors and partners: manage them
 - Categories (`plco_category`): `adherent`, `bienfaiteur`, `partenaire` created on activation, extensible.
 - Admin list with logo, category, link and order columns, sorted by order then name.
 - Shortcode `[planche_contact categorie="adherent" affichage="pellicule"]`: `affichage` = `grille` (default), `pellicule` or `diaporama` (aliases `display` = `grid`/`film`/`slideshow`, `category`, `title`). `mobile` (same values as `affichage`) shows another display at 900px and below, e.g. `affichage="grille" mobile="diaporama"`. `[planche_contact_logos]` kept as a grid alias.
-- Settings page: grid (logo size, spacing, alignment), film (height, length, phones), slideshow (width, format, duration, names), optional automatic photos from member websites for chosen categories (off by default, server-side, cached locally, film only; partners keep their logo).
+- Settings page: grid (logo size, spacing, alignment), film (height, length, phones, optional featured frame: image, text, link, start/middle/end, off by default), slideshow (width, format, duration, names), optional automatic photos from member websites for chosen categories (off by default, server-side, cached locally, film only; partners keep their logo).
+- Film featured frame: shown once per loop, class `plco-featured`; it is not a member. Filter `plco_filmstrip_items` to add or change film frames.
 - Translation ready; French included.
 
 ## Development

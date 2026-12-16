@@ -3,9 +3,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Planche Contact 0.4.1\n"
+"Project-Id-Version: Planche Contact 0.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/manubarnum/planche-contact/issues\n"
-"POT-Creation-Date: 2026-12-12 19:57+0100\n"
+"POT-Creation-Date: 2026-12-12 21:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -53,7 +53,7 @@ msgid ""
 "first, then by name)."
 msgstr ""
 
-#: includes/admin.php:110 includes/admin.php:146
+#: includes/admin.php:110 includes/admin.php:154
 msgid "Film photo"
 msgstr ""
 
@@ -70,49 +70,63 @@ msgid ""
 "Photo shown in the film display (cropped to 3:2). Separate from the logo."
 msgstr ""
 
-#: includes/admin.php:147
+#: includes/admin.php:155
 msgid "Use this photo"
 msgstr ""
 
-#: includes/admin.php:203 includes/post-type.php:31
+#: includes/admin.php:158
+msgid "Featured frame image"
+msgstr ""
+
+#: includes/admin.php:159
+msgid "Use this image"
+msgstr ""
+
+#: includes/admin.php:215 includes/post-type.php:31
 msgid "Logo"
 msgstr ""
 
-#: includes/admin.php:204
+#: includes/admin.php:216
 msgid "Name"
 msgstr ""
 
-#: includes/admin.php:205
+#: includes/admin.php:217
 msgid "Category"
 msgstr ""
 
-#: includes/admin.php:206
+#: includes/admin.php:218 includes/settings.php:400
 msgid "Link"
 msgstr ""
 
-#: includes/admin.php:207
+#: includes/admin.php:219
 msgid "Order"
 msgstr ""
 
-#: includes/admin.php:287
+#: includes/admin.php:299
 msgid "Hidden"
 msgstr ""
 
-#: includes/display.php:193 includes/slideshow.php:113
+#: includes/display.php:196 includes/slideshow.php:113
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/display.php:202
+#: includes/display.php:205
 msgid "Logos"
 msgstr ""
 
+#. translators: %s: text of the featured frame.
+#: includes/display.php:347
+#, php-format
+msgid "%s (opens in a new tab)"
+msgstr ""
+
 #. translators: %s: member name.
-#: includes/display.php:356
+#: includes/display.php:384
 #, php-format
 msgid "%s (website, opens in a new tab)"
 msgstr ""
 
-#: includes/display.php:373
+#: includes/display.php:486
 msgid "Member websites"
 msgstr ""
 
@@ -157,8 +171,8 @@ msgstr ""
 msgid "Photos refreshed: %1$d updated, %2$d failed."
 msgstr ""
 
-#: includes/film-fetch.php:712 includes/settings.php:362
-#: includes/settings.php:365
+#: includes/film-fetch.php:712 includes/settings.php:451
+#: includes/settings.php:454
 msgid "Automatic photos"
 msgstr ""
 
@@ -324,95 +338,162 @@ msgstr ""
 msgid "Square"
 msgstr ""
 
-#: includes/settings.php:203
+#: includes/settings.php:59
+msgid "Start of the film"
+msgstr ""
+
+#: includes/settings.php:60
+msgid "Middle of the film"
+msgstr ""
+
+#: includes/settings.php:61
+msgid "End of the film"
+msgstr ""
+
+#: includes/settings.php:247
 msgid "Planche Contact Settings"
 msgstr ""
 
-#: includes/settings.php:204
+#: includes/settings.php:248
 msgid "Settings"
 msgstr ""
 
-#: includes/settings.php:287
+#: includes/settings.php:331
 msgid "Grid display"
 msgstr ""
 
-#: includes/settings.php:288
+#: includes/settings.php:332
 msgid ""
 "Logos side by side, wrapping to the next line. Members without a logo are "
 "shown by name. Use it with [planche_contact] or [planche_contact "
 "affichage=\"grille\"]."
 msgstr ""
 
-#: includes/settings.php:291
+#: includes/settings.php:335
 msgid "From 40 to 200px."
 msgstr ""
 
-#: includes/settings.php:291
+#: includes/settings.php:335
 msgid "Logo maximum height"
 msgstr ""
 
-#: includes/settings.php:292
+#: includes/settings.php:336
 msgid "From 60 to 400px."
 msgstr ""
 
-#: includes/settings.php:292
+#: includes/settings.php:336
 msgid "Logo maximum width"
 msgstr ""
 
-#: includes/settings.php:293
+#: includes/settings.php:337
 msgid "Space between two logos, from 0 to 80px."
 msgstr ""
 
-#: includes/settings.php:293
+#: includes/settings.php:337
 msgid "Spacing"
 msgstr ""
 
-#: includes/settings.php:294
+#: includes/settings.php:338
 msgid "Alignment"
 msgstr ""
 
-#: includes/settings.php:298
+#: includes/settings.php:342
 msgid "Film display"
 msgstr ""
 
-#: includes/settings.php:299
+#: includes/settings.php:343
 msgid ""
 "A strip of negative that scrolls through the member photos. Use it with "
 "[planche_contact affichage=\"pellicule\"]. On screens narrower than 900px, "
 "it is swiped with the finger instead of scrolling by itself."
 msgstr ""
 
-#: includes/settings.php:304
+#: includes/settings.php:348
 msgid "Height"
 msgstr ""
 
 #. translators: 1: frame width in pixels, 2: frame height in pixels.
-#: includes/settings.php:310
+#: includes/settings.php:354
 #, php-format
 msgid "From 60 to 120px. Current frames: %1$d × %2$d px."
 msgstr ""
 
-#: includes/settings.php:315
+#: includes/settings.php:359
 msgid "From 200 to 800px. The film gets shorter when there is not enough room."
 msgstr ""
 
-#: includes/settings.php:315
+#: includes/settings.php:359
 msgid "Maximum length"
 msgstr ""
 
-#: includes/settings.php:316
+#: includes/settings.php:360
 msgid "On phones"
 msgstr ""
 
-#: includes/settings.php:316
+#: includes/settings.php:360
 msgid "Screens narrower than 900px."
 msgstr ""
 
-#: includes/settings.php:320
+#: includes/settings.php:364 includes/settings.php:368
+msgid "Featured frame"
+msgstr ""
+
+#: includes/settings.php:365
+msgid ""
+"A frame of your own in the film, shown once per loop, for example a link to "
+"an app or to a \"Become a partner\" page. It is not a member: it does not "
+"appear in the members list or in the other displays."
+msgstr ""
+
+#: includes/settings.php:373
+msgid "Show a featured frame in the film"
+msgstr ""
+
+#: includes/settings.php:378
+msgid "Image"
+msgstr ""
+
+#: includes/settings.php:385
+msgid "Choose an image"
+msgstr ""
+
+#: includes/settings.php:386
+msgid "Remove image"
+msgstr ""
+
+#: includes/settings.php:389
+msgid ""
+"Optional, from the media library (cropped to 3:2). Without an image, the "
+"frame shows its text."
+msgstr ""
+
+#: includes/settings.php:393
+msgid "Text"
+msgstr ""
+
+#: includes/settings.php:396
+msgid ""
+"Required: shown on the frame and read by screen readers. The frame is not "
+"shown without it."
+msgstr ""
+
+#: includes/settings.php:403
+msgid "Optional. A link to another website opens in a new tab."
+msgstr ""
+
+#: includes/settings.php:406
+msgid "Position"
+msgstr ""
+
+#: includes/settings.php:406
+msgid "Where the frame sits in each loop of the film."
+msgstr ""
+
+#: includes/settings.php:409
 msgid "Slideshow display"
 msgstr ""
 
-#: includes/settings.php:321
+#: includes/settings.php:410
 msgid ""
 "One member at a time, fading to the next by itself, with optional buttons. "
 "Made for a column or a sidebar. Use it with [planche_contact "
@@ -420,53 +501,53 @@ msgid ""
 "logo, otherwise an automatic photo, otherwise its name."
 msgstr ""
 
-#: includes/settings.php:324
+#: includes/settings.php:413
 msgid "From 160 to 800px. The slideshow gets narrower in a narrow column."
 msgstr ""
 
-#: includes/settings.php:324
+#: includes/settings.php:413
 msgid "Maximum width"
 msgstr ""
 
-#: includes/settings.php:325
+#: includes/settings.php:414
 msgid "Format"
 msgstr ""
 
-#: includes/settings.php:326
+#: includes/settings.php:415
 msgid "Duration of a slide"
 msgstr ""
 
-#: includes/settings.php:326
+#: includes/settings.php:415
 msgid ""
 "From 2 to 15 seconds. The slideshow pauses on hover; for visitors who prefer "
 "reduced motion, slides change without fading."
 msgstr ""
 
-#: includes/settings.php:326
+#: includes/settings.php:415
 msgid "s"
 msgstr ""
 
-#: includes/settings.php:329
+#: includes/settings.php:418
 msgid "Names"
 msgstr ""
 
-#: includes/settings.php:334
+#: includes/settings.php:423
 msgid "Show the member name under each slide"
 msgstr ""
 
-#: includes/settings.php:339
+#: includes/settings.php:428
 msgid "Buttons"
 msgstr ""
 
-#: includes/settings.php:344
+#: includes/settings.php:433
 msgid "Show previous, pause and next buttons under the slideshow"
 msgstr ""
 
-#: includes/settings.php:350
+#: includes/settings.php:439
 msgid "Another display on phones"
 msgstr ""
 
-#: includes/settings.php:351
+#: includes/settings.php:440
 msgid ""
 "Add the mobile attribute to show another display on screens of 900px and "
 "narrower, for example [planche_contact affichage=\"grille\" "
@@ -476,11 +557,11 @@ msgid ""
 "phones\" setting."
 msgstr ""
 
-#: includes/settings.php:369
+#: includes/settings.php:458
 msgid "Fetch a photo from the website of members who have no film photo"
 msgstr ""
 
-#: includes/settings.php:371
+#: includes/settings.php:460
 msgid ""
 "Off by default. When on, this server contacts each member website once a "
 "week (a random photo from a Piwigo or Lychee gallery, otherwise the page "
@@ -488,11 +569,11 @@ msgid ""
 "visitors never connect to member websites."
 msgstr ""
 
-#: includes/settings.php:375 includes/settings.php:378
+#: includes/settings.php:464 includes/settings.php:467
 msgid "Categories"
 msgstr ""
 
-#: includes/settings.php:388
+#: includes/settings.php:477
 msgid ""
 "Only members of these categories get an automatic photo. It is used by the "
 "film only; elsewhere, a member with a logo always shows the logo. A partner "

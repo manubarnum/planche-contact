@@ -50,6 +50,19 @@ function plco_slideshow_ratio_choices() {
 }
 
 /**
+ * Choices for the position of the featured frame in the film.
+ *
+ * @return array<string, string>
+ */
+function plco_featured_position_choices() {
+	return array(
+		'start'  => __( 'Start of the film', 'planche-contact' ),
+		'middle' => __( 'Middle of the film', 'planche-contact' ),
+		'end'    => __( 'End of the film', 'planche-contact' ),
+	);
+}
+
+/**
  * Category slugs whose members get automatic photos by default: every
  * category except "partenaire" (partners keep their logo).
  *
@@ -89,6 +102,11 @@ function plco_sanitize_settings( $input ) {
 		'slideshow_duration' => 5,
 		'slideshow_names'    => true,
 		'slideshow_controls' => false,
+		'featured_enabled'  => false,
+		'featured_image'    => 0,
+		'featured_text'     => '',
+		'featured_url'      => '',
+		'featured_position' => 'start',
 		'auto_fetch'       => false,
 		'fetch_categories' => null,
 	);
@@ -97,6 +115,12 @@ function plco_sanitize_settings( $input ) {
 	$categories = is_array( $input['fetch_categories'] )
 		? array_values( array_filter( array_map( 'sanitize_title', $input['fetch_categories'] ) ) )
 		: plco_default_fetch_categories();
+
+	// Featured frame image: an image of the media library only.
+	$featured_image = absint( $input['featured_image'] );
+	if ( $featured_image && ! wp_attachment_is_image( $featured_image ) ) {
+		$featured_image = 0;
+	}
 
 	return array(
 		'grid_logo_height' => max( 40, min( 200, absint( $input['grid_logo_height'] ) ) ),
@@ -111,6 +135,11 @@ function plco_sanitize_settings( $input ) {
 		'slideshow_duration' => max( 2, min( 15, absint( $input['slideshow_duration'] ) ) ),
 		'slideshow_names'    => ! empty( $input['slideshow_names'] ),
 		'slideshow_controls' => ! empty( $input['slideshow_controls'] ),
+		'featured_enabled'  => ! empty( $input['featured_enabled'] ),
+		'featured_image'    => $featured_image,
+		'featured_text'     => sanitize_text_field( (string) $input['featured_text'] ),
+		'featured_url'      => esc_url_raw( trim( (string) $input['featured_url'] ), array( 'http', 'https' ) ),
+		'featured_position' => array_key_exists( (string) $input['featured_position'], plco_featured_position_choices() ) ? (string) $input['featured_position'] : 'start',
 		'auto_fetch'       => ! empty( $input['auto_fetch'] ),
 		'fetch_categories' => $categories,
 	);
@@ -177,6 +206,21 @@ function plco_film_frame( $height ) {
 		'step' => $w + 11,
 	);
 }
+
+/**
+ * Creates the plco-film size of the featured frame image when the settings
+ * are saved (an image uploaded before the plugin has no such size).
+ *
+ * @param mixed $old_value Previous value (or option name on add_option).
+ * @param mixed $value     New value.
+ */
+function plco_featured_image_size( $old_value, $value ) {
+	if ( is_array( $value ) && ! empty( $value['featured_image'] ) ) {
+		plco_ensure_film_size( absint( $value['featured_image'] ) );
+	}
+}
+add_action( 'add_option_plco_settings', 'plco_featured_image_size', 10, 2 );
+add_action( 'update_option_plco_settings', 'plco_featured_image_size', 10, 2 );
 
 /**
  * Registers the option.
@@ -315,6 +359,51 @@ function plco_render_settings_page() {
 				plco_settings_number_row( 'film_length', __( 'Maximum length', 'planche-contact' ), $s['film_length'], 200, 800, __( 'From 200 to 800px. The film gets shorter when there is not enough room.', 'planche-contact' ) );
 				plco_settings_select_row( 'film_mobile', __( 'On phones', 'planche-contact' ), $s['film_mobile'], plco_film_mobile_choices(), __( 'Screens narrower than 900px.', 'planche-contact' ) );
 				?>
+			</table>
+
+			<h3><?php esc_html_e( 'Featured frame', 'planche-contact' ); ?></h3>
+			<p><?php esc_html_e( 'A frame of your own in the film, shown once per loop, for example a link to an app or to a "Become a partner" page. It is not a member: it does not appear in the members list or in the other displays.', 'planche-contact' ); ?></p>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Featured frame', 'planche-contact' ); ?></th>
+					<td>
+						<input type="hidden" name="plco_settings[featured_enabled]" value="0">
+						<label for="plco_featured_enabled">
+							<input id="plco_featured_enabled" name="plco_settings[featured_enabled]" type="checkbox" value="1" <?php checked( $s['featured_enabled'] ); ?>>
+							<?php esc_html_e( 'Show a featured frame in the film', 'planche-contact' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Image', 'planche-contact' ); ?></th>
+					<td>
+						<?php $featured_img = $s['featured_image'] ? wp_get_attachment_image( $s['featured_image'], 'thumbnail' ) : ''; ?>
+						<div class="plco-film-field">
+							<input type="hidden" id="plco_featured_image" name="plco_settings[featured_image]" value="<?php echo esc_attr( $featured_img ? $s['featured_image'] : '' ); ?>">
+							<div class="plco-film-field__preview"><?php echo wp_kses_post( $featured_img ); ?></div>
+							<p>
+								<button type="button" class="button plco-film-field__choose"><?php esc_html_e( 'Choose an image', 'planche-contact' ); ?></button>
+								<button type="button" class="button-link plco-film-field__remove"<?php echo $featured_img ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove image', 'planche-contact' ); ?></button>
+							</p>
+						</div>
+						<p class="description"><?php esc_html_e( 'Optional, from the media library (cropped to 3:2). Without an image, the frame shows its text.', 'planche-contact' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="plco_featured_text"><?php esc_html_e( 'Text', 'planche-contact' ); ?></label></th>
+					<td>
+						<input id="plco_featured_text" name="plco_settings[featured_text]" type="text" value="<?php echo esc_attr( $s['featured_text'] ); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e( 'Required: shown on the frame and read by screen readers. The frame is not shown without it.', 'planche-contact' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="plco_featured_url"><?php esc_html_e( 'Link', 'planche-contact' ); ?></label></th>
+					<td>
+						<input id="plco_featured_url" name="plco_settings[featured_url]" type="url" value="<?php echo esc_attr( $s['featured_url'] ); ?>" class="regular-text" placeholder="https://">
+						<p class="description"><?php esc_html_e( 'Optional. A link to another website opens in a new tab.', 'planche-contact' ); ?></p>
+					</td>
+				</tr>
+				<?php plco_settings_select_row( 'featured_position', __( 'Position', 'planche-contact' ), $s['featured_position'], plco_featured_position_choices(), __( 'Where the frame sits in each loop of the film.', 'planche-contact' ) ); ?>
 			</table>
 
 			<h2><?php esc_html_e( 'Slideshow display', 'planche-contact' ); ?></h2>

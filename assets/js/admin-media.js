@@ -1,4 +1,4 @@
-/* Planche Contact – film photo picker on the member edit screen. */
+/* Planche Contact – image picker: film photo (member edit screen) and featured frame image (settings page). */
 ( function ( $ ) {
 	'use strict';
 
@@ -10,7 +10,7 @@
 			return;
 		}
 
-		var $input = $field.find( '#plco_film_image' );
+		var $input = $field.find( 'input[type="hidden"]' ).first();
 		var $preview = $field.find( '.plco-film-field__preview' );
 		var $remove = $field.find( '.plco-film-field__remove' );
 

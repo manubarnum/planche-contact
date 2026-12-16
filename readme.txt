@@ -4,7 +4,7 @@ Tags: partners, sponsors, logos, members, showcase
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,7 +69,7 @@ Each slide shows the member's film photo, otherwise its logo, otherwise an autom
 
 The grid uses the classes `plco-logos`, `plco-logos__list`, `plco-logos__item` and `plco-logos__name`; its sizes come from the settings.
 
-The film uses `plco-film`, `plco-film__track`, `plco-film__frame` and `plco-film__name`. Its colours are `--plco-film-bg`, `--plco-film-hole` and `--plco-film-mark`. On phones, set `--plco-film-gutter` on a parent to the side margin of your header so the strip runs from edge to edge.
+The film uses `plco-film`, `plco-film__track`, `plco-film__frame` and `plco-film__name`. Its colours are `--plco-film-bg`, `--plco-film-hole` and `--plco-film-mark`. The featured frame has the extra class `plco-featured` (and `plco-film__text` when it has no image); its colours are `--plco-featured-accent`, `--plco-featured-bg` and `--plco-featured-color`. On phones, set `--plco-film-gutter` on a parent to the side margin of your header so the strip runs from edge to edge.
 
 The slideshow uses `plco-slideshow`, `plco-slideshow__slide`, `plco-slideshow__media`, `plco-slideshow__name` and `plco-slideshow__controls`. Its backgrounds are `--plco-slideshow-bg` and `--plco-slideshow-logo-bg`.
 
@@ -78,6 +78,7 @@ The slideshow uses `plco-slideshow`, `plco-slideshow__slide`, `plco-slideshow__m
 * `plco_get_member_film_image_url( $post_id, $size )` returns the film photo URL of a member (default size `plco-film`, 480×320 cropped).
 * The `plco_display_modes` filter registers new display modes (mode => render callback).
 * The `plco_member_film_image_url` filter changes the film photo of a member.
+* The `plco_filmstrip_items` filter adds, removes or changes the frames of a film, once per loop (`$items`, `$args` with `title`, `mobile` and `categories`). Each frame is an array: `url`, `img`, `srcset`, `name`, `label`, `external`, `class`.
 * The `plco_allowed_meta_boxes` filter lists the meta boxes kept on the member edit screen (the plugin's own `plco_` boxes are always kept).
 * The `plco_allowed_row_actions` filter lists the row actions kept in the members list.
 
@@ -127,6 +128,11 @@ Your members, categories and stored photos are kept.
 
 == Changelog ==
 
+= 0.5.0 =
+* New featured frame in the film (Settings → Film display): your own image, text and link, shown once per loop at the start, in the middle or at the end. Off by default. It is not a member and does not appear anywhere else.
+* New `plco_filmstrip_items` filter to add or change the frames of a film.
+* Display callbacks also receive the shortcode categories (`categories` argument).
+
 = 0.4.1 =
 * Fix: grid and slideshow titles are aligned left, with space above them.
 * Fix: the slideshow title sits on the left edge of the column instead of being shifted towards the centre.
@@ -161,6 +167,9 @@ Your members, categories and stored photos are kept.
 * Initial release: member post type, categories, admin columns and `[planche_contact_logos]` shortcode.
 
 == Upgrade Notice ==
+
+= 0.5.0 =
+New optional featured frame in the film, off by default.
 
 = 0.4.1 =
 Titles aligned left, with space above them.
