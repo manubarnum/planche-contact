@@ -26,6 +26,10 @@ bin/i18n.sh                                                          # POT + .po
 git archive --format=zip --prefix=planche-contact/ -o dist/planche-contact-0.3.0.zip HEAD
 ```
 
+## Support
+
+Planche Contact is a personal project by Emmanuel Enkirche, developed in his spare time and offered free of charge to the [SPIPHOTO](https://www.spiphoto.fr) photo club. [Buy Me a Coffee](https://buymeacoffee.com/manubarnum) contributions go to the author, not to the club.
+
 ## License
 
 GPL-2.0-or-later. See [LICENSE](LICENSE).
