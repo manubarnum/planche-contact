@@ -1,5 +1,7 @@
 # Planche Contact – Member & Partner Showcase
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/manubarnum)
+
 WordPress plugin to showcase your members, benefactors and partners: manage them in a dedicated admin menu and display them as a logo grid, a scrolling film strip or a slideshow.
 
 > Status: **0.4.1** (grid, film, slideshow). More display modes, blocks and an import from the old Link Manager are planned for later releases.
